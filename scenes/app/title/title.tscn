@@ -1,11 +1,40 @@
 [gd_scene format=3 uid="uid://bu0aqtvh6rss8"]
 
-[node name="title" type="Panel" unique_id=2040508605]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[ext_resource type="StyleBox" uid="uid://cpwrhl42uw007" path="res://shaders/windowstyle2.tres" id="1_v0rhq"]
+
+[node name="title" type="Control" unique_id=1805009926]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="bkg" type="Panel" parent="." unique_id=2040508605]
+layout_mode = 1
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = ExtResource("1_v0rhq")
+
+[node name="tbox" type="VBoxContainer" parent="." unique_id=1793741770]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 32.0
+offset_right = 194.0
+offset_bottom = 72.0
+
+[node name="maintitle" type="Label" parent="tbox" unique_id=1126483621]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "Urie's Open Research"
+
+[node name="subtitle" type="Label" parent="tbox" unique_id=295085676]
+custom_minimum_size = Vector2(325, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0.105882354, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 32
+text = "Starring Yululu!"
+horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1137131856]
 layout_mode = 0
@@ -14,6 +43,22 @@ offset_top = 29.0
 offset_right = 618.0
 offset_bottom = 332.0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer" unique_id=1687847243]
-layout_mode = 2
-text = "!"
+[node name="startp" type="Label" parent="." unique_id=1105451828]
+layout_mode = 0
+offset_left = 251.0
+offset_top = 182.0
+offset_right = 369.0
+offset_bottom = 207.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Press any key!"
+
+[node name="cptitle" type="Label" parent="." unique_id=547103661]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 306.0
+offset_right = 503.0
+offset_bottom = 331.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "(C)2026, Urie W and others. All Rights Reserved."

@@ -1,31 +1,31 @@
 extends Node
 
-const PROJECT_URL := "https://supabase.co"
-const ANON_KEY := "YOUR_PUBLIC_ANON_KEY"
-const AUTH_URL := PROJECT_URL + "/auth/v1"
-const VOTES_URL := PROJECT_URL + "/rest/v1/report_votes?on_conflict=report_path,player_id"
-const TOTALS_URL := PROJECT_URL + "/rest/v1/vote_totals_view?select=report_path,yes_votes,no_votes"
+const SERVER_URL := "http://127.0.0.1:8000"
+const AUTH_URL := SERVER_URL + "/auth/anonymous"
+const VOTES_URL := SERVER_URL + "/votes"
+const TOTALS_URL := SERVER_URL + "/totals"
+const GAME_API_KEY := "CHANGE_ME_TO_A_RANDOM_SECRET"
 
 const DB_PATH := "user://local_votes.db"
 const COOLDOWN_SECONDS := 10 * 3600 # 10 hours
+
 signal summary_updated
 var summary_data := VoteSummaryData.new()
 
 var db: SQLite
 var access_token: String = ""
-var refresh_token: String = ""
 var user_id: String = ""
 var is_syncing: bool = false
-var is_refreshing_auth: bool = false
+var is_authenticating: bool = false
 
 func _ready() -> void:
 	_init_local_db()
 	_load_auth_from_db()
 	
-	if refresh_token.is_empty():
+	if access_token.is_empty():
 		_sign_in_anonymously()
 	else:
-		_refresh_session()
+		_sync_or_refresh()
 
 # --- 1. Local SQLite Setup ---
 
@@ -34,7 +34,7 @@ func _init_local_db() -> void:
 	db.path = DB_PATH
 	db.open_db()
 	
-	# Stores anonymous session tokens locally
+	# Reuses your existing column name (refresh_token) to store the persistent access_token
 	db.query("""
 		CREATE TABLE IF NOT EXISTS profile (
 			id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -75,8 +75,7 @@ func refresh_global_totals() -> void:
 	http.request_completed.connect(_on_totals_fetched.bind(http))
 	
 	var headers := [
-		"apikey: " + ANON_KEY,
-		"Authorization: Bearer " + (access_token if not access_token.is_empty() else ANON_KEY)
+		"X-Game-Key: " + GAME_API_KEY
 	]
 	http.request(TOTALS_URL, headers, HTTPClient.METHOD_GET)
 
@@ -139,12 +138,12 @@ func _load_auth_from_db() -> void:
 	db.query("SELECT user_id, refresh_token FROM profile WHERE id = 1;")
 	if db.query_result.size() > 0:
 		user_id = db.query_result[0].get("user_id", "")
-		refresh_token = db.query_result[0].get("refresh_token", "")
+		access_token = db.query_result[0].get("refresh_token", "")
 
 func _save_auth_to_db() -> void:
 	db.query_with_bindings(
 		"INSERT OR REPLACE INTO profile (id, user_id, refresh_token) VALUES (1, ?, ?);",
-		[user_id, refresh_token]
+		[user_id, access_token]
 	)
 
 # --- 2. Local Cooldown & Voting ---
@@ -214,7 +213,7 @@ func cast_vote(report_path: String, vote_choice: String) -> bool:
 # --- 3. Anonymous Auth & Server Upload Queue ---
 
 func sync_pending_votes() -> void:
-	if access_token.is_empty() or is_syncing or is_refreshing_auth:
+	if access_token.is_empty() or is_syncing or is_authenticating:
 		return
 		
 	db.query("SELECT report_path, vote FROM local_votes WHERE synced = 0 LIMIT 1;")
@@ -231,15 +230,13 @@ func sync_pending_votes() -> void:
 	http.request_completed.connect(_on_sync_completed.bind(http, report_path))
 
 	var headers := [
-		"apikey: " + ANON_KEY,
 		"Authorization: Bearer " + access_token,
-		"Content-Type: application/json",
-		"Prefer: resolution=merge-duplicates"
+		"X-Game-Key: " + GAME_API_KEY,
+		"Content-Type: application/json"
 	]
 
 	var payload := JSON.stringify({
 		"report_path": report_path,
-		"player_id": user_id,
 		"vote": vote_choice
 	})
 
@@ -254,58 +251,65 @@ func _on_sync_completed(_result: int, response_code: int, _headers: PackedString
 		
 		db.query("SELECT 1 FROM local_votes WHERE synced = 0 LIMIT 1;")
 		if not db.query_result.is_empty():
-			# Wait 6.5 seconds between queued uploads to stay safely under 10 votes/min
-			get_tree().create_timer(6.5).timeout.connect(sync_pending_votes)
+			# Wait 4.5 seconds between queued uploads to stay safely under 15 votes/min
+			get_tree().create_timer(4.5).timeout.connect(sync_pending_votes)
 		else:
 			refresh_global_totals()
 
-	elif response_code == 401 and not refresh_token.is_empty():
-		# Access token expired after 1 hour; refresh session and retry automatically
-		_refresh_session()
+	elif response_code == 422:
+		# Server rejected report_path (not in VALID_REPORTS); mark synced so queue doesn't stall
+		push_warning("Server rejected invalid report path: " + report_path)
+		db.query_with_bindings("UPDATE local_votes SET synced = 1 WHERE report_path = ?;", [report_path])
+		sync_pending_votes()
+
+	elif response_code == 429:
+		# Either server 10-hour cooldown or slowapi IP rate limit; back off and retry later
+		push_warning("Rate limited or cooldown active for: " + report_path)
+		get_tree().create_timer(10.0).timeout.connect(sync_pending_votes)
+
+	elif response_code == 401:
+		# Token not recognized (e.g., server DB reset); register a new anonymous player
+		access_token = ""
+		_sign_in_anonymously()
+
 	else:
 		push_warning("Server sync failed (%d): %s" % [response_code, body.get_string_from_utf8()])
 
 func _sign_in_anonymously() -> void:
-	if is_refreshing_auth:
+	if is_authenticating:
 		return
-	is_refreshing_auth = true
+	is_authenticating = true
 	
 	var http := HTTPRequest.new()
 	add_child(http)
 	http.request_completed.connect(_on_auth_completed.bind(http))
-	http.request(AUTH_URL + "/signup", ["apikey: " + ANON_KEY, "Content-Type: application/json"], HTTPClient.METHOD_POST, "{}")
-
-func _refresh_session() -> void:
-	if is_refreshing_auth:
-		return
-	is_refreshing_auth = true
 	
-	var http := HTTPRequest.new()
-	add_child(http)
-	http.request_completed.connect(_on_auth_completed.bind(http))
-	var payload := JSON.stringify({ "refresh_token": refresh_token })
-	http.request(AUTH_URL + "/token?grant_type=refresh_token", ["apikey: " + ANON_KEY, "Content-Type: application/json"], HTTPClient.METHOD_POST, payload)
+	var headers := [
+		"Content-Type: application/json",
+		"X-Game-Key: " + GAME_API_KEY
+	]
+	http.request(AUTH_URL, headers, HTTPClient.METHOD_POST, "{}")
 
 func _on_auth_completed(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray, http: HTTPRequest) -> void:
 	http.queue_free()
-	is_refreshing_auth = false
+	is_authenticating = false
 	
 	if response_code >= 200 and response_code < 300:
 		var data: Dictionary = JSON.parse_string(body.get_string_from_utf8())
 		access_token = data.get("access_token", "")
-		refresh_token = data.get("refresh_token", "")
-		user_id = data.get("user", {}).get("id", "")
+		user_id = data.get("player_id", "")
 		_save_auth_to_db()
-		
-		# Upload any offline votes first; otherwise fetch latest global totals
-		db.query("SELECT 1 FROM local_votes WHERE synced = 0 LIMIT 1;")
-		if not db.query_result.is_empty():
-			sync_pending_votes()
-		else:
-			refresh_global_totals()
+		_sync_or_refresh()
 	else:
-		refresh_token = ""
-		
+		push_warning("Anonymous auth failed (%d)" % response_code)
+
+func _sync_or_refresh() -> void:
+	db.query("SELECT 1 FROM local_votes WHERE synced = 0 LIMIT 1;")
+	if not db.query_result.is_empty():
+		sync_pending_votes()
+	else:
+		refresh_global_totals()
+
 func get_all_player_votes() -> Dictionary:
 	var votes := {}
 	db.query("SELECT report_path, vote FROM local_votes;")

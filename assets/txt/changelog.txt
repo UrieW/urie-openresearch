@@ -251,5 +251,8 @@ tell me i didn't see it coming...
 11/22 - added binaries to addon, it's all coming together...
 11/22 - made use of hours left in vpanel, yep i added voting, need to 
 finish the app!!!!!!
+11/29 - took rude hiatus, wth happened...supabase expired, so i switched 
+voting server code to remote, pure python and pip plugins, gained donation server button info for title screen, need to make universal and in scene loading sequences, now gained bliss over ideas of a company server, which is mighty fine, so that would make a true dream for me...did i just parody a character in my novellas?
+
 
 
