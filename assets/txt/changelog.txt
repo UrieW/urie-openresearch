@@ -137,7 +137,8 @@ code
 from the children, adding signals in their classes and emitting them in
 their kill codes, before adding signal funcs to the main's 
 class...hopefully, that should do it...
-11/10 - completely removed the variable focused from all explorers, yet to do the buttons that way, too...
+11/10 - completely removed the variable focused from all explorers, yet to 
+do the buttons that way, too...
 11/11 - made intro's script, it might not take too long for the app events
 script to be made
 11/11 - added 'file opened' signals to main explorer and connected them to 
@@ -228,7 +229,8 @@ triggering it and unlock it to actually test it...
 now testing of the ****** panel and exit button is one test away, will try
 in the afternoon...
 11/18 - made rdbmaker.gd, a tool for making that ****** database,
-****datasummary to handle ****, even though i didn't know that i can use tree on linux, use tool notes in the editor's scene or use .tres to 
+****datasummary to handle ****, even though i didn't know that i can use 
+tree on linux, use tool notes in the editor's scene or use .tres to 
 transfer ***** to a server, about to finish it...
 11/20 - made 2 sql servers with ****** system, made global ****manager
 script, erased rdbmaker script, attached server to git, made 
@@ -252,7 +254,14 @@ tell me i didn't see it coming...
 11/22 - made use of hours left in vpanel, yep i added voting, need to 
 finish the app!!!!!!
 11/29 - took rude hiatus, wth happened...supabase expired, so i switched 
-voting server code to remote, pure python and pip plugins, gained donation server button info for title screen, need to make universal and in scene loading sequences, now gained bliss over ideas of a company server, which is mighty fine, so that would make a true dream for me...did i just parody a character in my novellas?
+voting server code to remote, pure python and pip plugins, gained donation 
+server button info for title screen, need to make universal and in scene l
+oading sequences, now gained bliss over ideas of a company server, which is 
+mighty fine, so that would make a true dream for me...did i just parody a 
+character in my novellas?
 
-
-
+december:
+----------------------
+12/8 - changed main scene code, added menu to title screen, and, XD, took
+full advantage of today's lesson about the scroll containers to put it all in
+one scrollable button...

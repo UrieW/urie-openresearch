@@ -1,4 +1,4 @@
-extends Node
+extends Node2D
 
 #file open signals controls
 signal text_opened
@@ -26,7 +26,7 @@ var current_sub_scene = null
 
 func _ready() -> void:
 	# Load the default scene when starting
-	switch_sub_scene(scene_a)
+	switch_sub_scene(title)
 	app_closed.connect(on_app_closed)
 	text_opened.connect(on_text_opened)
 	audio_opened.connect(on_audio_opened)
@@ -34,9 +34,9 @@ func _ready() -> void:
 func switch_sub_scene(new_scene: PackedScene, delay: float = 0.5) -> void:
 	# 1. Safely remove the existing sub-scene if there is one
 	if is_instance_valid(current_sub_scene):
-		if current_sub_scene == scene_b:
+		if current_sub_scene.scene_file_path == scene_b.resource_path:
 			audio_opened.emit()
-		elif current_sub_scene == scene_c:
+		elif current_sub_scene.scene_file_path == scene_c.resource_path:
 			text_opened.emit()
 			
 		fade_and_remove_child(current_sub_scene)
@@ -93,4 +93,9 @@ func on_text_opened()->void:
 	switch_sub_scene(scene_c)
 	
 func on_app_closed()->void:
-	switch_sub_scene(title)
+	if is_instance_valid(title):
+		if OS.get_name() == "Android" or OS.has_feature("steam") or OS.has_feature("pc"):
+			get_tree().quit()
+	else:
+		switch_sub_scene(title)
+	
