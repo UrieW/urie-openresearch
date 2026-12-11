@@ -265,3 +265,9 @@ december:
 12/8 - changed main scene code, added menu to title screen, and, XD, took
 full advantage of today's lesson about the scroll containers to put it all in
 one scrollable button...
+12/9 - fully made main menu, even with the Elohim pelting me, over more than 
+sleep and sin, unusually, and i don't know why...now it needs code backing it 
+up...
+12/9 - added title screen code and tested game integrity and size, it works 
+perfectly, so far...moved start prompt a bit and added donate button code
+12/10 - updated to godot 4.8
