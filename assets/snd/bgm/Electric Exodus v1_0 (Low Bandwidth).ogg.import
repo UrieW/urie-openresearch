@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cq11wmvnjsg8i"
+path="res://.godot/imported/Electric Exodus v1_0 (Low Bandwidth).ogg-6dab38117d0aa5484e4413023189f59f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/snd/bgm/Electric Exodus v1_0 (Low Bandwidth).ogg"
+dest_files=["res://.godot/imported/Electric Exodus v1_0 (Low Bandwidth).ogg-6dab38117d0aa5484e4413023189f59f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b2fq1tgph4i1a" path="res://scripts/app/title/title.gd" id="1_222j3"]
 [ext_resource type="StyleBox" uid="uid://cpwrhl42uw007" path="res://shaders/windowstyle2.tres" id="1_v0rhq"]
 [ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="2_ipy8r"]
+[ext_resource type="Script" uid="uid://cdu6u05g4btxg" path="res://scripts/app/title/menu/main/ctlsgnbox.gd" id="3_ec1w7"]
 
 [node name="title" type="Control" unique_id=1805009926]
 layout_mode = 3
@@ -40,6 +41,7 @@ text = "Starring Yululu!"
 horizontal_alignment = 1
 
 [node name="startp" type="Label" parent="." unique_id=1105451828]
+visible = false
 layout_mode = 0
 offset_left = 251.0
 offset_top = 203.0
@@ -65,9 +67,12 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="uparrow" type="Label" parent="mainmenu" unique_id=2076936817]
+[node name="ctlsgnbox" type="Node" parent="mainmenu" unique_id=386368839]
+script = ExtResource("3_ec1w7")
+
+[node name="uparrow" type="Label" parent="mainmenu/ctlsgnbox" unique_id=2076936817]
+visible = false
 custom_minimum_size = Vector2(9, 25)
-layout_mode = 0
 offset_left = 318.0
 offset_top = 190.0
 offset_right = 327.0
@@ -77,9 +82,9 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "v"
 
-[node name="dwnarrow" type="Label" parent="mainmenu" unique_id=1128535085]
+[node name="dwnarrow" type="Label" parent="mainmenu/ctlsgnbox" unique_id=1128535085]
+visible = false
 custom_minimum_size = Vector2(9, 25)
-layout_mode = 0
 offset_left = 308.0
 offset_top = 237.0
 offset_right = 317.0
@@ -88,28 +93,24 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "v"
 
+[node name="navsnd" type="AudioStreamPlayer2D" parent="mainmenu/ctlsgnbox" unique_id=1243914170]
+
 [node name="mscroll" type="ScrollContainer" parent="mainmenu" unique_id=654468692]
-custom_minimum_size = Vector2(260, 40)
+custom_minimum_size = Vector2(260, 42)
 layout_mode = 0
 offset_left = 182.0
 offset_top = 192.0
 offset_right = 442.0
-offset_bottom = 232.0
+offset_bottom = 234.0
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
 [node name="mainmainmenu" type="Control" parent="mainmenu/mscroll" unique_id=1371942508]
+custom_minimum_size = Vector2(260, 180)
 layout_mode = 2
 
-[node name="mmbkg" type="Panel" parent="mainmenu/mscroll/mainmainmenu" unique_id=1101675562]
-custom_minimum_size = Vector2(260, 180)
-layout_mode = 0
-offset_right = 260.0
-offset_bottom = 180.0
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="mainmenu/mscroll/mainmainmenu" unique_id=925099318]
+[node name="btnvbox" type="VBoxContainer" parent="mainmenu/mscroll/mainmainmenu" unique_id=925099318]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 180)
 propagate_maximum_size = false
 layout_mode = 0
@@ -117,73 +118,78 @@ offset_right = 260.0
 offset_bottom = 180.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/separation = 0
 
-[node name="Panel" type="Panel" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer" unique_id=1279382619]
+[node name="Panel" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=1279382619]
 custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_ipy8r")
 
-[node name="aobtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer/Panel" unique_id=173015563]
+[node name="aobtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/btnvbox/Panel" unique_id=173015563]
 custom_minimum_size = Vector2(263, 40)
 layout_mode = 1
 offset_right = 263.0
 offset_bottom = 40.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Panel2/opbtn")
 theme_override_constants/outline_size = 8
 text = "Open App"
 flat = true
 
-[node name="Panel2" type="Panel" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer" unique_id=1905060670]
+[node name="Panel2" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=251650747]
 custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_ipy8r")
 
-[node name="evbtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer/Panel2" unique_id=758275900]
+[node name="opbtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/btnvbox/Panel2" unique_id=1890609381]
 custom_minimum_size = Vector2(263, 40)
 layout_mode = 1
 offset_right = 263.0
 offset_bottom = 40.0
-theme_override_constants/outline_size = 8
-text = "Events"
-flat = true
-
-[node name="Panel3" type="Panel" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer" unique_id=251650747]
-custom_minimum_size = Vector2(260, 42)
-layout_mode = 2
-theme_override_styles/panel = ExtResource("2_ipy8r")
-
-[node name="opbtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer/Panel3" unique_id=1890609381]
-custom_minimum_size = Vector2(263, 40)
-layout_mode = 1
-offset_right = 263.0
-offset_bottom = 40.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Panel/aobtn")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Panel3/donbtn")
 theme_override_constants/outline_size = 8
 text = "Options"
 flat = true
 
-[node name="Panel4" type="Panel" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer" unique_id=1764526463]
+[node name="Panel3" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=1764526463]
 custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_ipy8r")
 
-[node name="donbtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer/Panel4" unique_id=177107081]
+[node name="donbtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/btnvbox/Panel3" unique_id=177107081]
 custom_minimum_size = Vector2(263, 40)
 layout_mode = 1
 offset_right = 263.0
 offset_bottom = 40.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Panel2/opbtn")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Panel4/crdbtn")
 theme_override_constants/outline_size = 8
 text = "Donate"
 flat = true
 
-[node name="Panel5" type="Panel" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer" unique_id=860946387]
+[node name="Panel4" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=860946387]
 custom_minimum_size = Vector2(260, 42)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_ipy8r")
 
-[node name="crdbtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/VBoxContainer/Panel5" unique_id=437878634]
+[node name="crdbtn" type="Button" parent="mainmenu/mscroll/mainmainmenu/btnvbox/Panel4" unique_id=437878634]
 custom_minimum_size = Vector2(263, 40)
 layout_mode = 1
 offset_right = 263.0
 offset_bottom = 40.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Panel3/donbtn")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 text = "Credits"
 flat = true
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="mainmenu/mscroll/mainmainmenu" unique_id=13226625]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bkw38beswd6n4"
+path="res://.godot/imported/8bit Bossa.ogg-85b52200360477272d3c9cf020c5f998.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/snd/bgm/8bit Bossa.ogg"
+dest_files=["res://.godot/imported/8bit Bossa.ogg-85b52200360477272d3c9cf020c5f998.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

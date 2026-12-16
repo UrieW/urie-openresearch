@@ -271,3 +271,16 @@ up...
 12/9 - added title screen code and tested game integrity and size, it works 
 perfectly, so far...moved start prompt a bit and added donate button code
 12/10 - updated to godot 4.8
+12/11 - changed around title screen menu buttons, deleted one, because it was
+feeding into the app more than usual
+12/13 - removed the background panel of the title screen's menu, right after
+tweaking the main window scheme of all the buttons, and realizing that the 
+Elohim pointed  me to it needing to be chnged right before doing so...
+12/15 - changed the sizes of the buttons' scroll container, in the title 
+screen, and showed the screen's copyright text...i don't know how long how
+long i got to last, during these moments of convincing heaven...
+12/15 - put the last menu i edited's up and down arrows in a regular node,
+before attaching an audiostreamplayer2d to the node and another in the
+menu's control node
+12/16 - finally completed the title screen, for the love of the Way, now i
+need to complete the button taps and animations, which i did, right now...

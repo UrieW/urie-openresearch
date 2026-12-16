@@ -3,7 +3,7 @@ extends Control
 @onready var scroll_container: ScrollContainer = $scrolls
 
 var current_page: int = 0
-const TOTAL_PAGES: int = 3
+const TOTAL_PAGES: int = 4
 const PAGE_WIDTH: int = 640 # 600px panel width + 40px HBox separation
 var _previous_focus: Control = null
 

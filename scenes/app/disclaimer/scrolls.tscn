@@ -63,7 +63,7 @@ horizontal_alignment = 1
 [node name="panum" type="Label" parent="clips/mainmargs1/panel1/panelmargs/vbox" unique_id=1073545211]
 layout_mode = 2
 theme_override_constants/outline_size = 8
-text = "1 of 3"
+text = "1 of 4"
 horizontal_alignment = 1
 
 [node name="mainmargs2" type="MarginContainer" parent="clips" unique_id=555029636]
@@ -112,7 +112,7 @@ horizontal_alignment = 1
 [node name="panum" type="Label" parent="clips/mainmargs2/panel1/panelmargs/vbox" unique_id=696749768]
 layout_mode = 2
 theme_override_constants/outline_size = 8
-text = "2 of 3"
+text = "2 of 4"
 horizontal_alignment = 1
 
 [node name="mainmargs3" type="MarginContainer" parent="clips" unique_id=1383844104]
@@ -153,11 +153,60 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
 [node name="prompt" type="Label" parent="clips/mainmargs3/panel1/panelmargs/vbox" unique_id=782806558]
 layout_mode = 2
 theme_override_constants/outline_size = 8
-text = "Press or Click to Close"
+text = "Press or Click to Advance"
 horizontal_alignment = 1
 
 [node name="panum" type="Label" parent="clips/mainmargs3/panel1/panelmargs/vbox" unique_id=1803827924]
 layout_mode = 2
 theme_override_constants/outline_size = 8
-text = "3 of 3"
+text = "3 of 4"
+horizontal_alignment = 1
+
+[node name="mainmargs4" type="MarginContainer" parent="clips" unique_id=1429284969]
+custom_minimum_size = Vector2(600, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="panel1" type="Panel" parent="clips/mainmargs4" unique_id=242243857]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("1_oaxbs")
+
+[node name="panelmargs" type="MarginContainer" parent="clips/mainmargs4/panel1" unique_id=951761935]
+layout_mode = 0
+offset_right = 600.0
+offset_bottom = 300.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="vbox" type="VBoxContainer" parent="clips/mainmargs4/panel1/panelmargs" unique_id=1127130903]
+layout_mode = 2
+
+[node name="text" type="RichTextLabel" parent="clips/mainmargs4/panel1/panelmargs/vbox" unique_id=1741658367]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 8
+text = "EXTRA NOTE:
+
+This app was made using a fully-human-edited teamwork of man and Google 
+Gemini, an AI companion. The author thinks that the user should assume 
+that no one can be too big a smartypants at anything, which screams 
+\"monster,\" in the first place, hence his reports, which told you that it
+brought down mankind using it to a level of it that has no room for
+therapy now that it happened to be the case somehow...
+
+"
+
+[node name="prompt" type="Label" parent="clips/mainmargs4/panel1/panelmargs/vbox" unique_id=46491606]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Press or Click to Close"
+horizontal_alignment = 1
+
+[node name="panum" type="Label" parent="clips/mainmargs4/panel1/panelmargs/vbox" unique_id=502855554]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "4 of 4"
 horizontal_alignment = 1
