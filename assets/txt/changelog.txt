@@ -304,3 +304,5 @@ using the inner code...remade everything in the app, so all that's left is some
 app event template stuff...added more audio...someone told me that i can easily 
 load the global audio settings, by auto loading one in Musicmanager, and 
 playing the other right away, yaaaaaayyyyyyy!!!!!!!!!
+12/25 - prepared a HUGE dev rush on main.tscn, gonna be huge, if my mom
+and the Elohim doesn't stop me...

@@ -15,6 +15,10 @@ signal options_opened
 signal title_opened
 #exit open signal
 signal exit_opened
+#verify question opening signals
+signal disc_opened
+signal age_guard_opened
+signal agree_quest_opened
 
 #scrolling bkg, yay, fixed, XD!
 @onready var s_bkg = $sbkg
@@ -23,6 +27,9 @@ signal exit_opened
 @onready var container = $subscnbox
 
 # Preload the sub-scenes you want to swap between
+#var age_guard = preload()
+#var agree_quest = preload()
+var disc = preload("res://scenes/app/disclaimer/disclaimer.tscn")
 var title = preload("res://scenes/app/title/title.tscn")
 var exitscene = preload("res://scenes/app/exit/exit.tscn")
 var scene_a = preload("res://scenes/app/explorers/file_explorer.tscn")
@@ -36,6 +43,11 @@ var current_sub_scene = null
 
 func _ready() -> void:
 	# Load the default scene when starting
+#	if Globals.first_time:
+#		switch_sub_scene(age_guard)
+#	else:
+#		switch_sub_scene(title)
+
 	switch_sub_scene(title)
 	app_closed.connect(on_app_closed)
 	text_opened.connect(on_text_opened)
@@ -45,6 +57,9 @@ func _ready() -> void:
 	app_opened.connect(on_app_opened)
 	title_opened.connect(on_title_opened)
 	exit_opened.connect(on_exit_opened)
+	disc_opened.connect(on_disc_opened)
+	age_guard_opened.connect(on_age_guard_opened)
+	agree_quest_opened.connect(on_agree_quest_opened)
 
 func switch_sub_scene(new_scene: PackedScene, delay: float = 0.5) -> void:
 	# 1. Safely remove the existing sub-scene if there is one
@@ -137,3 +152,14 @@ func on_title_opened()->void:
 
 func on_exit_opened()->void:
 	switch_sub_scene(exitscene)
+
+func on_disc_opened()->void:
+	switch_sub_scene(disc)
+	
+func on_age_guard_opened()->void:
+	pass
+#	switch_sub_scene(age_guard)
+
+func on_agree_quest_opened()->void:
+	pass
+#	switch_sub_scene(agree_quest)
