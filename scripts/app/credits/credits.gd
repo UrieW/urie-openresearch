@@ -6,7 +6,7 @@ extends Control
 @onready var scrolls: ScrollContainer = $scrolls
 @onready var lab: RichTextLabel = $scrolls/margins/lab
 @onready var margins: MarginContainer = $scrolls/margins
-@onready var bgm_p: AudioStreamPlayer = $bgmp
+@onready var credits_audio = preload("res://assets/snd/bgm/menuLoops_pad.ogg")
 
 var scrolling: bool = true
 var scroll_pos: float = 0.0
@@ -28,7 +28,7 @@ func _ready() -> void:
 	set_process(false)
 	await get_tree().process_frame
 	set_process(true)
-	bgm_p.play()
+	Musicmanager.play_bgm(credits_audio)
 
 func _refresh_credits_display() -> void:
 	lab.text = base_credits_text + "\n\n\n" + _build_vote_credits_bbcode()
@@ -68,8 +68,8 @@ func _on_credits_finished() -> void:
 	if Votemanager.has_signal("summary_updated") and Votemanager.summary_updated.is_connected(_refresh_credits_display):
 		Votemanager.summary_updated.disconnect(_refresh_credits_display)
 	print("Credits finished!")
-	bgm_p.stop()
-	# get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	Musicmanager.stop()
+	get_tree().root.get_node("main").title_opened.emit()
 
 # --- Vote Breakdown Formatting ---
 

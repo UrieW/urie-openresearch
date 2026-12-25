@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://cxck676uy5dn0"]
+
+[ext_resource type="StyleBox" uid="uid://cvrfqbdsejgwl" path="res://shaders/media_player.tres" id="1_7n3j4"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="1_teyol"]
+[ext_resource type="Script" uid="uid://brf2kea6yas3h" path="res://scenes/app/options/options.gd" id="1_vdrlv"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="2_7n3j4"]
+
+[node name="Options" type="Control" unique_id=1434275855]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vdrlv")
+
+[node name="Panel" type="Panel" parent="." unique_id=1126183224]
+layout_mode = 1
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="opvbox" type="VBoxContainer" parent="." unique_id=828912065]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.027
+anchor_top = 0.056
+anchor_right = 0.97200006
+anchor_bottom = 0.933
+offset_left = -0.2800007
+offset_top = -0.15999985
+offset_right = -0.08001709
+offset_bottom = 0.11999512
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="oplabel" type="Label" parent="opvbox" unique_id=2115616633]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "Options"
+horizontal_alignment = 1
+
+[node name="hbox" type="HBoxContainer" parent="opvbox" unique_id=969285731]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="bgmlabel" type="Label" parent="opvbox/hbox" unique_id=391797627]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Main Volume"
+
+[node name="bgmvtracker" type="ColorRect" parent="opvbox/hbox" unique_id=917553282]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 15)
+layout_mode = 2
+color = Color(0.5686275, 0.43529412, 0.43529412, 1)
+
+[node name="bgmv" type="HSlider" parent="opvbox/hbox/bgmvtracker" unique_id=1183665786]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.0050000004
+anchor_top = -0.071
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.0950017
+offset_top = -0.006000936
+offset_right = 1.0
+offset_bottom = 1.000001
+focus_neighbor_top = NodePath(".")
+focus_neighbor_bottom = NodePath("../../../hbox2/sfxvtracker/sfxv")
+theme_override_styles/slider = ExtResource("1_7n3j4")
+max_value = 10.0
+value = 10.0
+
+[node name="intlabel" type="Label" parent="opvbox/hbox/bgmvtracker" unique_id=1127154273]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.48000002
+anchor_top = -0.040000003
+anchor_right = 0.517
+anchor_bottom = 0.96000004
+offset_left = -2.0
+offset_top = 1.0000001
+offset_right = -2.100006
+offset_bottom = 1.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="hbox2" type="HBoxContainer" parent="opvbox" unique_id=39564152]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="sfxvlabel" type="Label" parent="opvbox/hbox2" unique_id=1853662629]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../hbox/bgmvtracker/bgmv")
+focus_neighbor_bottom = NodePath("../../back")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "SFX Volume "
+
+[node name="sfxvtracker" type="ColorRect" parent="opvbox/hbox2" unique_id=1651690113]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 15)
+layout_mode = 2
+color = Color(0.5686275, 0.43529412, 0.43529412, 1)
+
+[node name="sfxv" type="HSlider" parent="opvbox/hbox2/sfxvtracker" unique_id=751596785]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.0050000004
+anchor_top = -0.071
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.0950017
+offset_top = -0.006000936
+offset_right = 1.0
+offset_bottom = 1.000001
+theme_override_styles/slider = ExtResource("1_7n3j4")
+max_value = 10.0
+value = 10.0
+
+[node name="intlabel" type="Label" parent="opvbox/hbox2/sfxvtracker" unique_id=1101863371]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47300002
+anchor_right = 0.51000005
+anchor_bottom = 0.88000005
+offset_left = 0.099990845
+offset_right = -1.5258789e-05
+offset_bottom = 2.999998
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="back" type="Button" parent="opvbox" unique_id=657369055]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../hbox2/sfxvtracker/sfxv")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../dbtn")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Back"
+
+[node name="dbtn" type="Button" parent="opvbox" unique_id=499975269]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../back")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Disclaimer"
+
+[node name="blnkspc" type="Label" parent="opvbox" unique_id=362043638]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="verlabel" type="Label" parent="opvbox" unique_id=1217958399]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Ver. vers0"
+horizontal_alignment = 1
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=11985540]
+stream = ExtResource("1_teyol")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=528078161]
+stream = ExtResource("2_7n3j4")
+
+[connection signal="pressed" from="opvbox/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="opvbox/dbtn" to="." method="_on_dbtn_pressed"]

@@ -7,6 +7,10 @@ var s3text: String = ""
 var folder_icon = load("res://assets/gfx/gui/icons/akar-icons--folder/akar-icons--folder.png")
 var doc_icon = load("res://assets/gfx/gui/icons/akar-icons-file/akar-icons--file.png")
 var audio_icon = load("res://assets/gfx/gui/icons/fluent--speaker-0-20-filled/fluent--speaker-0-20-filled.png")
+
+func _ready() -> void:
+	pressed.connect($cfmsnd.play)
+	focus_entered.connect($navsnd.play)
 	
 func equip_icon():
 	if !report_slot._is_report_data():

@@ -4,6 +4,8 @@
 [ext_resource type="StyleBox" uid="uid://dov5ojj1ufpxr" path="res://shaders/windowstyle1.tres" id="1_u1tf7"]
 [ext_resource type="PackedScene" uid="uid://46wjay2vvumn" path="res://scenes/ui/windows/txt_subinfo.tscn" id="3_7gvft"]
 [ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="3_u3kux"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="5_0730g"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="6_f5p8k"]
 
 [node name="textexplorer" type="Control" unique_id=1777768152]
 layout_mode = 3
@@ -16,13 +18,9 @@ script = ExtResource("1_qv0mg")
 
 [node name="explorer" type="Panel" parent="." unique_id=1962162731]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.003
-anchor_right = 0.69100004
-anchor_bottom = 0.84200007
-offset_top = -1.08
-offset_right = -1.2400208
-offset_bottom = -1.1200256
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("1_u1tf7")
@@ -31,14 +29,14 @@ theme_override_styles/panel = ExtResource("1_u1tf7")
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.05
-anchor_top = 0.081
-anchor_right = 0.95000005
-anchor_bottom = 0.90800005
-offset_left = -2.0500011
-offset_top = 0.5380001
-offset_right = 1.0499878
-offset_bottom = 0.7839966
+anchor_left = 0.019000001
+anchor_top = 0.047000002
+anchor_right = 0.669
+anchor_bottom = 0.794
+offset_left = -0.1600008
+offset_top = 0.07999992
+offset_right = -0.16003418
+offset_bottom = 0.16000366
 theme_override_constants/outline_size = 8
 text = "text"
 scroll_active = false
@@ -47,10 +45,9 @@ scroll_active = false
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.83100003
-anchor_right = 0.69100004
+anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -0.16000366
-offset_right = -0.24002075
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = ExtResource("1_u1tf7")
@@ -58,17 +55,21 @@ theme_override_styles/panel = ExtResource("1_u1tf7")
 [node name="pgctrls" type="HBoxContainer" parent="controls" unique_id=1874313801]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.22900002
+anchor_left = 0.13900001
 anchor_top = 0.279
-anchor_right = 0.76500005
-anchor_bottom = 0.78700006
-offset_left = -0.21800995
+anchor_right = 0.51900005
+anchor_bottom = 0.73800004
+offset_left = 0.039993286
 offset_top = -0.019001007
-offset_right = -7.130005
-offset_bottom = -0.007003784
+offset_right = -0.16003418
+offset_bottom = -0.018001556
 
 [node name="dbtn" type="Button" parent="controls/pgctrls" unique_id=445624438]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../tbtn")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
@@ -76,6 +77,10 @@ text = "  !  "
 
 [node name="tbtn" type="Button" parent="controls/pgctrls" unique_id=132204534]
 layout_mode = 2
+focus_neighbor_left = NodePath("../dbtn")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../back")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
@@ -83,6 +88,10 @@ text = "  T  "
 
 [node name="back" type="Button" parent="controls/pgctrls" unique_id=1005093998]
 layout_mode = 2
+focus_neighbor_left = NodePath("../tbtn")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../next")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
@@ -95,6 +104,10 @@ text = "0"
 
 [node name="next" type="Button" parent="controls/pgctrls" unique_id=1118221396]
 layout_mode = 2
+focus_neighbor_left = NodePath("../back")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../votebtn")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
@@ -102,6 +115,10 @@ text = "    >"
 
 [node name="votebtn" type="Button" parent="controls/pgctrls" unique_id=341749545]
 layout_mode = 2
+focus_neighbor_left = NodePath("../next")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../close")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
@@ -109,6 +126,10 @@ text = "  V  "
 
 [node name="close" type="Button" parent="controls/pgctrls" unique_id=354401088]
 layout_mode = 2
+focus_neighbor_left = NodePath("../votebtn")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
@@ -136,3 +157,9 @@ offset_left = 0.09200001
 offset_top = 0.119999886
 offset_right = -0.072006226
 offset_bottom = 0.039978027
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=923242410]
+stream = ExtResource("5_0730g")
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=1607758395]
+stream = ExtResource("6_f5p8k")

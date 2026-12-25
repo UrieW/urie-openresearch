@@ -284,3 +284,23 @@ before attaching an audiostreamplayer2d to the node and another in the
 menu's control node
 12/16 - finally completed the title screen, for the love of the Way, now i
 need to complete the button taps and animations, which i did, right now...
+12/19 - exported valid reports text file, created export settings for projects,
+yet to finish them...
+12/20 - shortened donate button code, made it so steam won't use donations...
+12/20 - changed all button triggers, so they would trigger once, added exit
+button for title screen, audiostreamplayer2d nodes for sound and music, 
+completed all title screen code, made options scene
+12/21 - finished yesterday's work and suddenly gained an idea fron the
+Elohim, to branch off the project privately, as soon as i get private info...
+12/21 - made a bgm global scene, put code in it and autoloaded it, before
+replacing all bgm and audio report relaying code with it and its streams,
+also noticed the main app events scene was never made, so there's that and the 
+possible, new global coming from it, for you...
+12/21-24 - the upgrade to 4.8 made it difficult to load and use nodes, making
+it even harder to get the root of the scene tree, so i had to use two more
+ways to get them to reattach everything...completed title and options
+screens, but when i made the global audio code, i had to convert it to floats
+using the inner code...remade everything in the app, so all that's left is some
+app event template stuff...added more audio...someone told me that i can easily 
+load the global audio settings, by auto loading one in Musicmanager, and 
+playing the other right away, yaaaaaayyyyyyy!!!!!!!!!

@@ -13,6 +13,8 @@ extends Control
 
 @onready var c_report: TxtReportData = Globals.current_report
 
+var btn_pressed:bool = false
+
 var b_text: Array[String]
 var page_count: int = 0
 var page_scroll_offsets: Array[float] = []
@@ -22,7 +24,15 @@ signal file_closed
 func _ready() -> void:
 	load_report(c_report)
 	$subinfo/textrows.show_report_info(c_report)
-	
+	var buttons: Array[Button] = []
+	for i in pg_ctrls.get_children():
+		if i is Button:
+			buttons.append(i)
+			
+	for i in buttons:
+		i.pressed.connect($cfmsnd.play)
+		i.focus_entered.connect($navsnd.play)
+		
 	dbtn.pressed.connect(show_disclaimer)
 	tbtn.pressed.connect(show_tutorial)
 	back_btn.pressed.connect(prev_page)
@@ -34,24 +44,6 @@ func _ready() -> void:
 		next_btn.grab_focus.call_deferred()
 	else:
 		exit_btn.grab_focus.call_deferred()
-		
-	for i in pg_ctrls.get_children():
-		if i is Button:
-			i.focus_neighbor_bottom = i.get_path()
-			i.focus_neighbor_top = i.get_path()
-
-	dbtn.focus_neighbor_left = exit_btn.get_path()
-	dbtn.focus_neighbor_right = tbtn.get_path()
-	tbtn.focus_neighbor_left = dbtn.get_path()
-	tbtn.focus_neighbor_right = back_btn.get_path()
-	back_btn.focus_neighbor_left = tbtn.get_path()
-	back_btn.focus_neighbor_right = next_btn.get_path()
-	next_btn.focus_neighbor_left = back_btn.get_path()
-	next_btn.focus_neighbor_right = vote_btn.get_path()
-	vote_btn.focus_neighbor_left = next_btn.get_path()
-	vote_btn.focus_neighbor_right = exit_btn.get_path()
-	exit_btn.focus_neighbor_left = vote_btn.get_path()
-	exit_btn.focus_neighbor_right = dbtn.get_path()
 	
 func load_report(report: TxtReportData) -> void:
 	body.scroll_active = false
@@ -88,7 +80,8 @@ func show_page(report: TxtReportData, page_index: int) -> void:
 	body.get_v_scroll_bar().value = page_scroll_offsets[report.current_page]
 	
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and not btn_pressed:
+		btn_pressed = true
 		close_doc()
 		get_viewport().set_input_as_handled()
 	

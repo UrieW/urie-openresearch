@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://co2ld3oc8vupl"]
 
 [ext_resource type="Script" uid="uid://bo0xhrmsy00de" path="res://scripts/app/credits/credits.gd" id="1_pfxi4"]
-[ext_resource type="AudioStream" uid="uid://jbkmtdk4vjcn" path="res://assets/snd/bgm/menuLoops_pad.ogg" id="2_qhoge"]
 
 [node name="credits" type="Control" unique_id=1389818129]
 layout_mode = 3
@@ -133,6 +132,3 @@ synfig
 
 Thank you for using this app!"
 fit_content = true
-
-[node name="bgmp" type="AudioStreamPlayer" parent="." unique_id=1742761718]
-stream = ExtResource("2_qhoge")

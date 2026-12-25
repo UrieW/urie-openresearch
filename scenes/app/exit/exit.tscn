@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0gkkbkbdbtxa" path="res://scripts/app/exit/exit.gd" id="1_y0rot"]
 [ext_resource type="PackedScene" uid="uid://c1oq0s6je4rkw" path="res://scenes/app/confirm/confirm.tscn" id="2_sce1f"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="3_7my0a"]
 
 [node name="exit" type="Control" unique_id=2121385418]
 layout_mode = 3
@@ -24,3 +25,9 @@ offset_left = 143.0
 offset_top = 62.0
 offset_right = 475.0
 offset_bottom = 288.0
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=2110575770]
+stream = ExtResource("3_7my0a")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=1205048656]
+stream = ExtResource("3_7my0a")

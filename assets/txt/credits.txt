@@ -88,4 +88,46 @@ lmms
 opengameart.org
 libreoffice
 synfig
+python
+termux
+tailscale
+uvicorn
+fastapi
+pedantyc
+android sdk
+bash
+notepad++
+gnome-text-editor
+bfxr
+windows
+audacity
+iconify
 
+BGM List:
+------
+Dance Music 1:
+Author: dogchicken
+link: https://opengameart.org/content/dance-music-1
+license: CC-BY 3.0
+
+Elevator Music:
+Author: Alex McCulloch
+license: CC0
+
+Bossa Nova:
+Author: Joth
+license: CC0
+
+menuLoops_pad:
+Author: Yubatake
+link: https://opengameart.org/content/menu-loops
+license: CC-BY 4.0
+
+Urie W Jingle:
+Author: Urie Wilson
+(C)2005-2026, Urie W, All Rights Reserved.
+
+Electric Exodus:
+Author: FoxSynergy
+link: https://opengameart.org/content/electric-exodus
+license: CC-BY 3.0

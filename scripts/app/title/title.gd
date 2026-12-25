@@ -7,7 +7,9 @@ signal menu_opened
 @onready var ct_lab_box: Node = $mainmenu/ctlsgnbox
 @onready var mm_scrolls: ScrollContainer = $mainmenu/mscroll
 @onready var v_btnbox: VBoxContainer = %btnvbox
+@onready var title_stream = preload("res://assets/snd/bgm/Electric Exodus v1_0 (Low Bandwidth).ogg")
 
+var btn_pressed = false
 var is_menu_open: bool = false
 var menu_child_count: int = 0
 var last_focused_index: int = 0
@@ -34,6 +36,8 @@ func _ready() -> void:
 	for i in menu_child_count:
 		var btn: Button = v_btnbox.get_child(i).get_child(0)
 		btn.focus_entered.connect(_on_button_focused.bind(i))
+	
+	Musicmanager.play_bgm(title_stream)
 
 func _on_button_focused(index: int) -> void:
 	smooth_scroll_to(index * 42)
@@ -64,9 +68,10 @@ func _input(event: InputEvent) -> void:
 			hide_prompt()
 			get_viewport().set_input_as_handled()
 			
-	elif event.is_action_pressed("ui_accept"):
+	elif event.is_action_pressed("ui_accept") and not btn_pressed:
 		for i in v_btnbox.get_children():
 			if i.get_child(0) is Button and i.get_child(0).has_focus():
+				btn_pressed = true
 				i.get_child(0).pressed.emit()
 				$mainmenu/mscroll/mainmainmenu/cfmsnd.play()
 				get_viewport().set_input_as_handled()

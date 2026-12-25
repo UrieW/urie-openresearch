@@ -1,11 +1,20 @@
 extends Node2D
 
-#file open signals controls
+#file open signals
 signal text_opened
 signal audio_opened
-
-#app close signals
+#credits open signal
+signal credits_opened
+#app open signal
+signal app_opened
+#app close signal
 signal app_closed
+#options opened signal
+signal options_opened
+#title open signal
+signal title_opened
+#exit open signal
+signal exit_opened
 
 #scrolling bkg, yay, fixed, XD!
 @onready var s_bkg = $sbkg
@@ -15,11 +24,12 @@ signal app_closed
 
 # Preload the sub-scenes you want to swap between
 var title = preload("res://scenes/app/title/title.tscn")
-
+var exitscene = preload("res://scenes/app/exit/exit.tscn")
 var scene_a = preload("res://scenes/app/explorers/file_explorer.tscn")
 var scene_b = preload("res://scenes/app/explorers/audio_explorer.tscn")
 var scene_c = preload("res://scenes/app/explorers/text_explorer.tscn")
-#var scene_b = preload("res://scenes/sub_scene_b.tscn")
+var credits = preload("res://scenes/app/credits/credits.tscn")
+var options = preload("res://scenes/app/options/options.tscn")
 
 # This variable tracks the currently active sub-scene instance
 var current_sub_scene = null
@@ -30,6 +40,11 @@ func _ready() -> void:
 	app_closed.connect(on_app_closed)
 	text_opened.connect(on_text_opened)
 	audio_opened.connect(on_audio_opened)
+	credits_opened.connect(on_credits_opened)
+	options_opened.connect(on_options_opened)
+	app_opened.connect(on_app_opened)
+	title_opened.connect(on_title_opened)
+	exit_opened.connect(on_exit_opened)
 
 func switch_sub_scene(new_scene: PackedScene, delay: float = 0.5) -> void:
 	# 1. Safely remove the existing sub-scene if there is one
@@ -93,9 +108,32 @@ func on_text_opened()->void:
 	switch_sub_scene(scene_c)
 	
 func on_app_closed()->void:
-	if is_instance_valid(title):
+	if is_instance_valid(scene_a):
+		switch_sub_scene(title)
+	elif is_instance_valid(title):
 		if OS.get_name() == "Android" or OS.has_feature("steam") or OS.has_feature("pc"):
 			get_tree().quit()
-	else:
-		switch_sub_scene(title)
+		else:
+			return
 	
+func on_credits_opened()->void:
+	switch_sub_scene(credits)
+
+func on_options_opened()->void:
+	pass
+#	switch_sub_scene(options)
+		
+func on_app_opened()->void:
+	switch_sub_scene(scene_a)
+#	if is_instance_valid(title):
+#		if Globals.version > 0.01:
+#			var latestaepreload: PackedScene = preload(latest_ae[0])
+#			switch_sub_scene(latestaepreload)
+#		else:
+#			switch_sub_scene(scene_a)
+
+func on_title_opened()->void:
+	switch_sub_scene(title)
+
+func on_exit_opened()->void:
+	switch_sub_scene(exitscene)

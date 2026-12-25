@@ -2,6 +2,7 @@ extends Control
 
 const FolderItemButtonPreload = preload("res://scenes/ui/buttons/navigation/items/exploreitem.tscn")
 
+@onready var file_ex_stream = preload("res://assets/snd/bgm/ElevatorMusic.ogg")
 @export var items_per_page: int = 12
 @onready var file_grid: GridContainer = $explorer/fcmargins/filegrid
 
@@ -19,12 +20,23 @@ const FolderItemButtonPreload = preload("res://scenes/ui/buttons/navigation/item
 @onready var nxt_btn: Button = $explorer/navibox/next
 @onready var ea_btn: Button = $explorer/navibox/eabtn
 
+var btn_pressed: bool = false
+
 # Store all master item nodes or data
 var all_items: Array = []
 var current_page: int = 0
 var total_pages: int = 1
 
 func _ready()->void:
+	var buttons: Array[Button] = []
+	for i in navbox.get_children():
+		if i is Button:
+			buttons.append(i)
+			
+	for i in buttons:
+		i.pressed.connect($cfmsnd.play)
+		i.focus_entered.connect($navsnd.play)
+			
 	set_items_by_path.call_deferred(Globals.current_dir)
 #	ae_btn.pressed.connect(show_ae_menu)
 	d_btn.pressed.connect(show_disclaimer)
@@ -33,6 +45,8 @@ func _ready()->void:
 	back_btn.pressed.connect(prev_page)
 	nxt_btn.pressed.connect(next_page)
 	ea_btn.pressed.connect(exit_explorer)
+	
+	Musicmanager.fade_to_bgm(file_ex_stream)
 	
 func set_items(new_items: Array) -> void:
 	all_items = new_items
@@ -55,7 +69,8 @@ func grid_focus_first_item():
 			first_child.grab_focus()
 			
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and not btn_pressed:
+		btn_pressed = true
 		# Wait for the fade-out (0.5s) PLUS your custom delay before continuing
 		#await get_tree().create_timer(0.3).timeout
 		
@@ -63,9 +78,11 @@ func _input(event: InputEvent) -> void:
 			exit_explorer()
 		else:
 			exit_folder()
+			btn_pressed = false
 		get_viewport().set_input_as_handled()
 	
-	if event.is_action_pressed("ui_mainapp_escape"):
+	if event.is_action_pressed("ui_mainapp_escape")and not btn_pressed:
+		btn_pressed = true
 		exit_explorer()
 		get_viewport().set_input_as_handled()
 

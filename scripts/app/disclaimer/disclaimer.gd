@@ -1,5 +1,6 @@
 extends Control
 
+@onready var main: Node2D = get_tree().root.get_node("main")
 @onready var scroll_container: ScrollContainer = $scrolls
 
 var current_page: int = 0
@@ -24,6 +25,9 @@ func _input(event: InputEvent) -> void:
 		current_page += 1
 		if current_page < TOTAL_PAGES:
 			smooth_scroll_to(current_page * PAGE_WIDTH)
+		elif Globals.first_time:
+			if main.has_signal("title_opened"):
+				main.title_opened.emit()
 		else:
 			smooth_fade_to_and_kill(0)
 			_previous_focus.grab_focus()

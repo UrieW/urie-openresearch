@@ -3,9 +3,9 @@ extends Control
 @onready var y_btn: Button = $pmargs2/pwin/pwinmargs/vbox/btnmargs/votes/Panel/Yes
 @onready var n_btn: Button = $pmargs2/pwin/pwinmargs/vbox/btnmargs/votes/Panel2/No
 
-var file_exp = load("res://scenes/app/explorers/file_explorer.tscn")
-#var audio_exp = load("res://scenes/app/explorers/audio_explorer.tscn")
-#var text_exp = load("res://scenes/app/explorers/text_explorer.tscn")
+var file_exp = preload("res://scenes/app/explorers/file_explorer.tscn")
+var audio_exp = preload("res://scenes/app/explorers/audio_explorer.tscn")
+var text_exp = preload("res://scenes/app/explorers/text_explorer.tscn")
  
 var prev_focus: Control = null
 
@@ -33,7 +33,7 @@ func _input(event: InputEvent) -> void:
 		revert_event()
 
 func close_app()->void:
-	var app_root := get_parent().get_parent().get_parent()
+	var app_root := get_tree().root.get_node("main")
 	if app_root and app_root.has_signal("app_closed"):
 		app_root.app_closed.emit()
 	elif get_parent().get_parent().has_signal("app_closed"):

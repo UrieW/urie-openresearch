@@ -5,6 +5,8 @@
 [ext_resource type="StyleBox" uid="uid://cpwrhl42uw007" path="res://shaders/windowstyle2.tres" id="1_lx5on"]
 [ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="3_kdvl2"]
 [ext_resource type="PackedScene" uid="uid://brknac0hhad0t" path="res://scenes/ui/windows/txt_subinfo2.tscn" id="4_uji8x"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="6_mcjv7"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="7_80cw8"]
 
 [node name="fileexplorer" type="Control" unique_id=1777768152]
 layout_mode = 3
@@ -17,11 +19,9 @@ script = ExtResource("1_fj7rl")
 
 [node name="explorer" type="Panel" parent="." unique_id=1962162731]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.69100004
-anchor_bottom = 0.75600004
-offset_right = -2.2400208
-offset_bottom = -2.1600037
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("1_lx5on")
@@ -33,12 +33,12 @@ layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.018000001
 anchor_top = 0.030000001
-anchor_right = 0.98200005
-anchor_bottom = 0.767
+anchor_right = 0.68200004
+anchor_bottom = 0.58500004
 offset_left = 0.07999945
 offset_top = -0.10000038
-offset_right = 0.9199829
-offset_bottom = 0.9099884
+offset_right = 192.91998
+offset_bottom = 66.42996
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
@@ -57,16 +57,19 @@ columns = 6
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.048
-anchor_top = 0.83000004
-anchor_right = 0.87700003
-anchor_bottom = 0.94500005
-offset_left = -0.12000084
-offset_top = 0.069992065
-offset_right = 0.11999512
-offset_bottom = 0.019989014
+anchor_top = 0.59400004
+anchor_right = 0.63500005
+anchor_bottom = 0.70900005
+offset_left = 0.27999878
+offset_top = 0.1599884
+offset_right = -3.0517578e-05
+offset_bottom = 0.10998535
 
 [node name="ae" type="Button" parent="explorer/navibox" unique_id=416684103]
 layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_right = NodePath("../dbtn")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
@@ -74,6 +77,9 @@ text = "  AE  "
 
 [node name="dbtn" type="Button" parent="explorer/navibox" unique_id=339088488]
 layout_mode = 2
+focus_neighbor_left = NodePath("../ae")
+focus_neighbor_right = NodePath("../tbtn")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
@@ -81,6 +87,9 @@ text = "   !   "
 
 [node name="tbtn" type="Button" parent="explorer/navibox" unique_id=1513931290]
 layout_mode = 2
+focus_neighbor_left = NodePath("../dbtn")
+focus_neighbor_right = NodePath("../fexit")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
@@ -88,6 +97,9 @@ text = "  T  "
 
 [node name="fexit" type="Button" parent="explorer/navibox" unique_id=1415423483]
 layout_mode = 2
+focus_neighbor_left = NodePath("../tbtn")
+focus_neighbor_right = NodePath("../back")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
@@ -95,6 +107,9 @@ text = "Exit Folder"
 
 [node name="back" type="Button" parent="explorer/navibox" unique_id=606369269]
 layout_mode = 2
+focus_neighbor_left = NodePath("../fexit")
+focus_neighbor_right = NodePath("../next")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
@@ -108,6 +123,9 @@ text = "0"
 
 [node name="next" type="Button" parent="explorer/navibox" unique_id=392186204]
 layout_mode = 2
+focus_neighbor_left = NodePath("../back")
+focus_neighbor_right = NodePath("../eabtn")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
@@ -115,6 +133,9 @@ text = "     > "
 
 [node name="eabtn" type="Button" parent="explorer/navibox" unique_id=1802858712]
 layout_mode = 2
+focus_neighbor_left = NodePath("../next")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
@@ -124,10 +145,9 @@ text = "Exit App"
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.74200004
-anchor_right = 0.69100004
+anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -0.120025635
-offset_right = -0.24002075
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = ExtResource("1_i8734")
@@ -135,13 +155,13 @@ theme_override_styles/panel = ExtResource("1_i8734")
 [node name="info" type="RichTextLabel" parent="iteminfo" unique_id=1460271444]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.054
+anchor_left = 0.031000001
 anchor_top = 0.15100001
-anchor_right = 0.95000005
+anchor_right = 0.66700006
 anchor_bottom = 0.80600005
-offset_left = 0.13199997
+offset_left = 0.15999985
 offset_top = -0.043001175
-offset_right = 0.099975586
+offset_right = 0.1199646
 offset_bottom = 0.041992188
 theme_override_constants/outline_size = 8
 text = "Info"
@@ -170,3 +190,9 @@ offset_top = 0.0
 offset_right = -0.042007446
 offset_bottom = -0.040023804
 grow_horizontal = 1
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=783815441]
+stream = ExtResource("6_mcjv7")
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=378302003]
+stream = ExtResource("7_80cw8")

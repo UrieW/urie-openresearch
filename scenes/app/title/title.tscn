@@ -4,6 +4,13 @@
 [ext_resource type="StyleBox" uid="uid://cpwrhl42uw007" path="res://shaders/windowstyle2.tres" id="1_v0rhq"]
 [ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="2_ipy8r"]
 [ext_resource type="Script" uid="uid://cdu6u05g4btxg" path="res://scripts/app/title/menu/main/ctlsgnbox.gd" id="3_ec1w7"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="4_gk45y"]
+[ext_resource type="Script" uid="uid://cxcpiwoai8lfl" path="res://scripts/app/title/opbtn.gd" id="5_2kxil"]
+[ext_resource type="Script" uid="uid://b0eafigfot8ji" path="res://scripts/app/title/donate.gd" id="5_lttrp"]
+[ext_resource type="Script" uid="uid://c11wgbjvle775" path="res://scripts/app/title/aobtn.gd" id="5_mimvl"]
+[ext_resource type="Script" uid="uid://db6bqwn1g0800" path="res://scripts/app/title/crdbtn.gd" id="6_o0wx8"]
+[ext_resource type="Script" uid="uid://cyeneswmvbh3c" path="res://scripts/app/title/exitbtn.gd" id="6_ppqcj"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="11_p6m05"]
 
 [node name="title" type="Control" unique_id=1805009926]
 layout_mode = 3
@@ -94,6 +101,7 @@ theme_override_font_sizes/font_size = 20
 text = "v"
 
 [node name="navsnd" type="AudioStreamPlayer2D" parent="mainmenu/ctlsgnbox" unique_id=1243914170]
+stream = ExtResource("4_gk45y")
 
 [node name="mscroll" type="ScrollContainer" parent="mainmenu" unique_id=654468692]
 custom_minimum_size = Vector2(260, 42)
@@ -106,12 +114,12 @@ horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
 [node name="mainmainmenu" type="Control" parent="mainmenu/mscroll" unique_id=1371942508]
-custom_minimum_size = Vector2(260, 180)
+custom_minimum_size = Vector2(260, 210)
 layout_mode = 2
 
 [node name="btnvbox" type="VBoxContainer" parent="mainmenu/mscroll/mainmainmenu" unique_id=925099318]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 180)
+custom_minimum_size = Vector2(260, 210)
 propagate_maximum_size = false
 layout_mode = 0
 offset_right = 260.0
@@ -137,6 +145,7 @@ focus_neighbor_bottom = NodePath("../../Panel2/opbtn")
 theme_override_constants/outline_size = 8
 text = "Open App"
 flat = true
+script = ExtResource("5_mimvl")
 
 [node name="Panel2" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=251650747]
 custom_minimum_size = Vector2(260, 42)
@@ -155,6 +164,7 @@ focus_neighbor_bottom = NodePath("../../Panel3/donbtn")
 theme_override_constants/outline_size = 8
 text = "Options"
 flat = true
+script = ExtResource("5_2kxil")
 
 [node name="Panel3" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=1764526463]
 custom_minimum_size = Vector2(260, 42)
@@ -173,6 +183,14 @@ focus_neighbor_bottom = NodePath("../../Panel4/crdbtn")
 theme_override_constants/outline_size = 8
 text = "Donate"
 flat = true
+script = ExtResource("5_lttrp")
+
+[node name="tylabel" type="Label" parent="mainmenu/mscroll/mainmainmenu/btnvbox/Panel3" unique_id=1190243024]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 20.0
+theme_override_constants/outline_size = 8
+text = "Thank you for supporting!"
 
 [node name="Panel4" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=860946387]
 custom_minimum_size = Vector2(260, 42)
@@ -187,9 +205,36 @@ offset_bottom = 40.0
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath("../../Panel3/donbtn")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath(".")
+focus_neighbor_bottom = NodePath("../../Panel5/exit")
 theme_override_constants/outline_size = 8
 text = "Credits"
 flat = true
+script = ExtResource("6_o0wx8")
+
+[node name="Panel5" type="Panel" parent="mainmenu/mscroll/mainmainmenu/btnvbox" unique_id=199447642]
+custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("2_ipy8r")
+
+[node name="exit" type="Button" parent="mainmenu/mscroll/mainmainmenu/btnvbox/Panel5" unique_id=244365933]
+custom_minimum_size = Vector2(263, 40)
+layout_mode = 1
+offset_right = 263.0
+offset_bottom = 40.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../Panel4/crdbtn")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+theme_override_constants/outline_size = 8
+text = "Close Game"
+flat = true
+script = ExtResource("6_ppqcj")
 
 [node name="cfmsnd" type="AudioStreamPlayer2D" parent="mainmenu/mscroll/mainmainmenu" unique_id=13226625]
+stream = ExtResource("11_p6m05")
+
+[connection signal="pressed" from="mainmenu/mscroll/mainmainmenu/btnvbox/Panel/aobtn" to="mainmenu/mscroll/mainmainmenu/btnvbox/Panel/aobtn" method="_on_pressed"]
+[connection signal="pressed" from="mainmenu/mscroll/mainmainmenu/btnvbox/Panel2/opbtn" to="mainmenu/mscroll/mainmainmenu/btnvbox/Panel2/opbtn" method="_on_pressed"]
+[connection signal="pressed" from="mainmenu/mscroll/mainmainmenu/btnvbox/Panel3/donbtn" to="mainmenu/mscroll/mainmainmenu/btnvbox/Panel3/donbtn" method="_on_pressed"]
+[connection signal="pressed" from="mainmenu/mscroll/mainmainmenu/btnvbox/Panel4/crdbtn" to="mainmenu/mscroll/mainmainmenu/btnvbox/Panel4/crdbtn" method="_on_pressed"]
+[connection signal="pressed" from="mainmenu/mscroll/mainmainmenu/btnvbox/Panel5/exit" to="mainmenu/mscroll/mainmainmenu/btnvbox/Panel5/exit" method="_on_pressed"]
