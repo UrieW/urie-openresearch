@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://b35hxectclhf4"]
+
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="1_pf0x2"]
+[ext_resource type="Script" uid="uid://c4vi6532mdkja" path="res://scripts/base/ui/dialog box/dialog_box.gd" id="1_qshur"]
+[ext_resource type="AudioStream" uid="uid://c6fm4ctqloki6" path="res://assets/snd/sfx/SFX_RetroMultiplev3-Fast.wav" id="3_63g3j"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="4_rtu7b"]
+
+[node name="DialogBox" type="Control" unique_id=1206180580]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_qshur")
+
+[node name="Panel" type="Panel" parent="." unique_id=1841539750]
+custom_minimum_size = Vector2(600, 100)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 249.0
+offset_right = 622.0
+offset_bottom = 349.0
+theme_override_styles/panel = ExtResource("1_pf0x2")
+
+[node name="body" type="RichTextLabel" parent="Panel" unique_id=588017006]
+custom_minimum_size = Vector2(560, 55)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 25.0
+offset_right = 580.0
+offset_bottom = 80.0
+theme_override_constants/outline_size = 8
+text = "body"
+scroll_active = false
+scroll_following = true
+
+[node name="lettertimer" type="Timer" parent="." unique_id=859184738]
+
+[node name="oava" type="Control" parent="." unique_id=597414566]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ownerpic" type="TextureRect" parent="oava" unique_id=980458412]
+layout_mode = 0
+offset_left = 41.000004
+offset_top = 110.00001
+offset_right = 81.00001
+offset_bottom = 150.00002
+scale = Vector2(2.9583333, 2.525)
+
+[node name="namepanel" type="Panel" parent="." unique_id=743900427]
+custom_minimum_size = Vector2(200, 30)
+custom_maximum_size = Vector2(200, 50)
+layout_mode = 0
+offset_left = 21.0
+offset_top = 213.0
+offset_right = 221.0
+offset_bottom = 273.0
+theme_override_styles/panel = ExtResource("1_pf0x2")
+
+[node name="name" type="Label" parent="namepanel" unique_id=178142429]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 72.0
+offset_bottom = 39.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 20
+text = "Owner"
+
+[node name="talk" type="AudioStreamPlayer2D" parent="." unique_id=567746274]
+stream = ExtResource("3_63g3j")
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=1802365]
+stream = ExtResource("4_rtu7b")

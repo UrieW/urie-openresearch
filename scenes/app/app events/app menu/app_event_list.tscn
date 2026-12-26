@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://d3p44mdwv61tx"]
+
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="1_qy0t6"]
+[ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="2_430jg"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="3_lus0v"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="4_gt8e2"]
+
+[node name="appeventlist" type="Control" unique_id=1114486670]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="scrolls" type="ScrollContainer" parent="." unique_id=189245560]
+custom_minimum_size = Vector2(500, 230)
+layout_mode = 0
+offset_left = 71.0
+offset_top = 75.0
+offset_right = 571.0
+offset_bottom = 275.0
+
+[node name="vbox" type="VBoxContainer" parent="scrolls" unique_id=1428852666]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="margs1" type="MarginContainer" parent="scrolls/vbox" unique_id=945873253]
+custom_minimum_size = Vector2(250, 50)
+custom_maximum_size = Vector2(500, 75)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 13
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 13
+
+[node name="Panel" type="Panel" parent="scrolls/vbox/margs1" unique_id=1055143536]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_qy0t6")
+
+[node name="Button" type="Button" parent="scrolls/vbox/margs1/Panel" unique_id=1971127341]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 8
+theme_override_styles/hover = ExtResource("2_430jg")
+theme_override_styles/focus = ExtResource("2_430jg")
+text = "App Intro"
+flat = true
+expand_icon = true
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=1352201827]
+stream = ExtResource("3_lus0v")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=2011716898]
+stream = ExtResource("4_gt8e2")

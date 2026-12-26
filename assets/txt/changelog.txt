@@ -311,3 +311,5 @@ i revamped the entire project!, and gave it a security mechanism, with a
 bn lasting the whole version!!!!
 12/25 - i gave all buttons and sounds makeovers, btw... now, all i need is to 
 activate the app event sequences!!!!!
+12/25 - setup dialog box for app events, but i might have trouble with the
+event box of them...
