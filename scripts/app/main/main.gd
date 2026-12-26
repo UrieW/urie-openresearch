@@ -19,6 +19,9 @@ signal exit_opened
 signal disc_opened
 signal age_guard_opened
 signal agree_quest_opened
+signal psa_opened
+
+const SAVE_PATH := "user://options.cfg"
 
 #scrolling bkg, yay, fixed, XD!
 @onready var s_bkg = $sbkg
@@ -27,8 +30,8 @@ signal agree_quest_opened
 @onready var container = $subscnbox
 
 # Preload the sub-scenes you want to swap between
-#var age_guard = preload()
-#var agree_quest = preload()
+var age_guard = preload("res://scenes/app/age guard/age_guard.tscn")
+var agree_quest = preload("res://scenes/app/agree question/agree_question.tscn")
 var disc = preload("res://scenes/app/disclaimer/disclaimer.tscn")
 var title = preload("res://scenes/app/title/title.tscn")
 var exitscene = preload("res://scenes/app/exit/exit.tscn")
@@ -37,18 +40,21 @@ var scene_b = preload("res://scenes/app/explorers/audio_explorer.tscn")
 var scene_c = preload("res://scenes/app/explorers/text_explorer.tscn")
 var credits = preload("res://scenes/app/credits/credits.tscn")
 var options = preload("res://scenes/app/options/options.tscn")
+var psa = preload("res://scenes/app/psa/psa.tscn")
 
 # This variable tracks the currently active sub-scene instance
 var current_sub_scene = null
 
 func _ready() -> void:
 	# Load the default scene when starting
-#	if Globals.first_time:
-#		switch_sub_scene(age_guard)
-#	else:
-#		switch_sub_scene(title)
-
-	switch_sub_scene(title)
+	if Globals.first_time:
+		switch_sub_scene(age_guard)
+	elif Globals.age < 18:
+			return
+	else:
+		reset_first_time()
+		switch_sub_scene(title)
+			
 	app_closed.connect(on_app_closed)
 	text_opened.connect(on_text_opened)
 	audio_opened.connect(on_audio_opened)
@@ -60,6 +66,7 @@ func _ready() -> void:
 	disc_opened.connect(on_disc_opened)
 	age_guard_opened.connect(on_age_guard_opened)
 	agree_quest_opened.connect(on_agree_quest_opened)
+	psa_opened.connect(on_psa_opened)
 
 func switch_sub_scene(new_scene: PackedScene, delay: float = 0.5) -> void:
 	# 1. Safely remove the existing sub-scene if there is one
@@ -135,17 +142,15 @@ func on_credits_opened()->void:
 	switch_sub_scene(credits)
 
 func on_options_opened()->void:
-	pass
-#	switch_sub_scene(options)
+	switch_sub_scene(options)
 		
 func on_app_opened()->void:
 	switch_sub_scene(scene_a)
-#	if is_instance_valid(title):
-#		if Globals.version > 0.01:
-#			var latestaepreload: PackedScene = preload(latest_ae[0])
-#			switch_sub_scene(latestaepreload)
-#		else:
-#			switch_sub_scene(scene_a)
+#	if Globals.version > 0.01:
+#		var latestaepreload: PackedScene = preload(latest_ae[0])
+#		switch_sub_scene(latestaepreload)
+#	else:
+#		switch_sub_scene(scene_a)
 
 func on_title_opened()->void:
 	switch_sub_scene(title)
@@ -157,9 +162,25 @@ func on_disc_opened()->void:
 	switch_sub_scene(disc)
 	
 func on_age_guard_opened()->void:
-	pass
-#	switch_sub_scene(age_guard)
+	switch_sub_scene(age_guard)
 
 func on_agree_quest_opened()->void:
-	pass
-#	switch_sub_scene(agree_quest)
+	switch_sub_scene(agree_quest)
+	
+func on_psa_opened()->void:
+	switch_sub_scene(psa)
+
+func reset_first_time()->void:
+	var config = ConfigFile.new()
+	if config.load(SAVE_PATH) == OK:
+		Globals.first_time = config.get_value("SafetyChecks", "first_time", true)
+		var version: float = config.get_value("SafetyChecks", "version", 0.01)
+		if not Globals.first_time and version < Globals.version:
+			Globals.first_time = true
+			config.set_value("SafetyChecks", "first_time", true)
+			config.set_value("SafetyChecks", "version", Globals.version)
+			config.set_value("SafetyChecks", "tried_again", 0)
+			config.save(SAVE_PATH) 
+		else:
+			return
+	

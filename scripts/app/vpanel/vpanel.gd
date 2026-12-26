@@ -1,11 +1,11 @@
 extends Control
 
-@onready var ex_y_btn: Button = $pmargs2/pwin/pwinmargs/vbox/btnmargs/votes/Panel/Yes
-@onready var ex_n_btn: Button = $pmargs2/pwin/pwinmargs/vbox/btnmargs/votes/Panel2/No
+@onready var ex_y_btn: Button = $confirm/cfmmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel/Yes
+@onready var ex_n_btn: Button = $confirm/cfmmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel2/No
 
-@onready var y_btn: Button = $pmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel/Yes
-@onready var n_btn: Button = $pmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel2/No
-@onready var cancel_btn: Button = $pmargs/pwin/pwinmargs/vbox/btnmargs2/Panel/Cancel
+@onready var y_btn: Button = $vpanelchoice/vpmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel/Yes
+@onready var n_btn: Button = $vpanelchoice/vpmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel2/No
+@onready var cancel_btn: Button = $vpanelchoice/vpmargs/pwin/pwinmargs/vbox/btnmargs2/Panel/Cancel
 
 var audio_exp = load("res://scenes/app/explorers/audio_explorer.tscn")
 var text_exp = load("res://scenes/app/explorers/text_explorer.tscn")
@@ -40,33 +40,22 @@ func _ready() -> void:
 	n_btn.pressed.connect(get_no_vote)
 	cancel_btn.pressed.connect(revert_event)
 	
-	y_btn.focus_neighbor_top = y_btn.get_path()
-	y_btn.focus_neighbor_bottom = cancel_btn.get_path()
-	y_btn.focus_neighbor_left = n_btn.get_path()
-	y_btn.focus_neighbor_right = n_btn.get_path()
+	y_btn.pressed.connect($cfmsnd.play)
+	n_btn.pressed.connect($cfmsnd.play)
+	cancel_btn.pressed.connect($cfmsnd.play)
 	
-	n_btn.focus_neighbor_top =  n_btn.get_path()
-	n_btn.focus_neighbor_bottom = cancel_btn.get_path()
-	n_btn.focus_neighbor_left = y_btn.get_path()
-	n_btn.focus_neighbor_right = y_btn.get_path()
-	
-	cancel_btn.focus_neighbor_top =  cancel_btn.get_path()
-	cancel_btn.focus_neighbor_bottom = cancel_btn.get_path()
-	cancel_btn.focus_neighbor_left = y_btn.get_path()
-	cancel_btn.focus_neighbor_right = n_btn.get_path()
+	y_btn.focus_entered.connect($navsnd.play)
+	n_btn.focus_entered.connect($navsnd.play)
+	cancel_btn.focus_entered.connect($navsnd.play)
 	
 	ex_y_btn.pressed.connect(vote)
 	ex_n_btn.pressed.connect(revert_event)
 	
-	ex_y_btn.focus_neighbor_top = ex_y_btn.get_path()
-	ex_y_btn.focus_neighbor_bottom = ex_y_btn.get_path()
-	ex_y_btn.focus_neighbor_left = ex_n_btn.get_path()
-	ex_y_btn.focus_neighbor_right = ex_n_btn.get_path()
+	ex_y_btn.pressed.connect($cfmsnd.play)
+	ex_n_btn.pressed.connect($cfmsnd.play)
 	
-	ex_n_btn.focus_neighbor_top = ex_n_btn.get_path()
-	ex_n_btn.focus_neighbor_bottom = ex_n_btn.get_path()
-	ex_n_btn.focus_neighbor_left = ex_y_btn.get_path()
-	ex_n_btn.focus_neighbor_right = ex_y_btn.get_path()
+	ex_y_btn.focus_entered.connect($navsnd.play)
+	ex_n_btn.focus_entered.connect($navsnd.play)
 	
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):

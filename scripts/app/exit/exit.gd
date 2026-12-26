@@ -15,16 +15,6 @@ func _ready() -> void:
 	y_btn.pressed.connect(close_app)
 	n_btn.pressed.connect(revert_event)
 	
-	y_btn.focus_neighbor_top = y_btn.get_path()
-	y_btn.focus_neighbor_bottom = y_btn.get_path()
-	y_btn.focus_neighbor_left = n_btn.get_path()
-	y_btn.focus_neighbor_right = n_btn.get_path()
-	
-	n_btn.focus_neighbor_top =  n_btn.get_path()
-	n_btn.focus_neighbor_bottom = n_btn.get_path()
-	n_btn.focus_neighbor_left = y_btn.get_path()
-	n_btn.focus_neighbor_right = y_btn.get_path()
-	
 	y_btn.grab_focus()
 	
 func _input(event: InputEvent) -> void:

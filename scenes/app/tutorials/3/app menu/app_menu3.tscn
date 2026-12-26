@@ -1,17 +1,25 @@
-[gd_scene format=3 uid="uid://oh57yjxape3p"]
+[gd_scene format=3 uid="uid://cfm28jfohynl2"]
 
-[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="1_87uod"]
-[ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="2_e4c3r"]
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="1_dkiuu"]
+[ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="2_n2p7a"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="3_vw0ia"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="4_g65cf"]
 
-[node name="scrolls" type="ScrollContainer" unique_id=189245560]
-custom_minimum_size = Vector2(275, 275)
-offset_left = 180.0
-offset_top = 75.0
-offset_right = 455.0
-offset_bottom = 350.0
+[node name="appmenu3" type="Control" unique_id=387887108]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="vbox" type="VBoxContainer" parent="." unique_id=1428852666]
-layout_mode = 2
+custom_minimum_size = Vector2(275, 275)
+layout_mode = 0
+offset_left = 180.0
+offset_top = 45.0
+offset_right = 455.0
+offset_bottom = 320.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 4
@@ -28,9 +36,9 @@ theme_override_constants/margin_bottom = 13
 [node name="Panel" type="Panel" parent="vbox/margs1" unique_id=1055143536]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("1_87uod")
+theme_override_styles/panel = ExtResource("1_dkiuu")
 
-[node name="Button" type="Button" parent="vbox/margs1/Panel" unique_id=1971127341]
+[node name="cinfo" type="Button" parent="vbox/margs1/Panel" unique_id=1971127341]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 1
 anchors_preset = 15
@@ -38,9 +46,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../../margs2/Panel/sceneinfo")
 theme_override_constants/outline_size = 8
-theme_override_styles/hover = ExtResource("2_e4c3r")
-theme_override_styles/focus = ExtResource("2_e4c3r")
+theme_override_styles/hover = ExtResource("2_n2p7a")
+theme_override_styles/focus = ExtResource("2_n2p7a")
 text = "Command Info"
 flat = true
 expand_icon = true
@@ -57,9 +69,9 @@ theme_override_constants/margin_bottom = 13
 [node name="Panel" type="Panel" parent="vbox/margs2" unique_id=591497290]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("1_87uod")
+theme_override_styles/panel = ExtResource("1_dkiuu")
 
-[node name="Button" type="Button" parent="vbox/margs2/Panel" unique_id=616102068]
+[node name="sceneinfo" type="Button" parent="vbox/margs2/Panel" unique_id=616102068]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 1
 anchors_preset = 15
@@ -67,9 +79,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../../margs1/Panel/cinfo")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../../../margs3/Panel/close")
 theme_override_constants/outline_size = 8
-theme_override_styles/hover = ExtResource("2_e4c3r")
-theme_override_styles/focus = ExtResource("2_e4c3r")
+theme_override_styles/hover = ExtResource("2_n2p7a")
+theme_override_styles/focus = ExtResource("2_n2p7a")
 text = "Scene Details"
 flat = true
 expand_icon = true
@@ -86,9 +102,9 @@ theme_override_constants/margin_bottom = 13
 [node name="Panel" type="Panel" parent="vbox/margs3" unique_id=275333630]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
-theme_override_styles/panel = ExtResource("1_87uod")
+theme_override_styles/panel = ExtResource("1_dkiuu")
 
-[node name="Button" type="Button" parent="vbox/margs3/Panel" unique_id=1876831738]
+[node name="close" type="Button" parent="vbox/margs3/Panel" unique_id=1876831738]
 custom_minimum_size = Vector2(250, 50)
 layout_mode = 1
 anchors_preset = 15
@@ -96,9 +112,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../../margs2/Panel/sceneinfo")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
-theme_override_styles/hover = ExtResource("2_e4c3r")
-theme_override_styles/focus = ExtResource("2_e4c3r")
+theme_override_styles/hover = ExtResource("2_n2p7a")
+theme_override_styles/focus = ExtResource("2_n2p7a")
 text = "Close"
 flat = true
 expand_icon = true
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=954845648]
+stream = ExtResource("3_vw0ia")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=708633917]
+stream = ExtResource("4_g65cf")

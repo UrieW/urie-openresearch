@@ -4,6 +4,8 @@
 [ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="1_teyol"]
 [ext_resource type="Script" uid="uid://brf2kea6yas3h" path="res://scenes/app/options/options.gd" id="1_vdrlv"]
 [ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="2_7n3j4"]
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="3_nv7aw"]
+[ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="4_3i6pc"]
 
 [node name="Options" type="Control" unique_id=1434275855]
 layout_mode = 3
@@ -97,7 +99,7 @@ theme_override_constants/separation = 50
 [node name="sfxvlabel" type="Label" parent="opvbox/hbox2" unique_id=1853662629]
 layout_mode = 2
 focus_neighbor_top = NodePath("../../hbox/bgmvtracker/bgmv")
-focus_neighbor_bottom = NodePath("../../back")
+focus_neighbor_bottom = NodePath("../../Panel/back")
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "SFX Volume "
@@ -137,27 +139,49 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
 text = "0"
 
-[node name="back" type="Button" parent="opvbox" unique_id=657369055]
+[node name="Panel" type="Panel" parent="opvbox" unique_id=1587484712]
+custom_minimum_size = Vector2(605, 33)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_nv7aw")
+
+[node name="back" type="Button" parent="opvbox/Panel" unique_id=657369055]
+layout_mode = 0
+offset_right = 605.0
+offset_bottom = 33.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../hbox2/sfxvtracker/sfxv")
+focus_neighbor_top = NodePath("../../hbox2/sfxvtracker/sfxv")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../dbtn")
+focus_neighbor_bottom = NodePath("../../Panel2/dbtn")
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
+theme_override_styles/hover = ExtResource("4_3i6pc")
+theme_override_styles/focus = ExtResource("4_3i6pc")
 text = "Back"
+flat = true
 
-[node name="dbtn" type="Button" parent="opvbox" unique_id=499975269]
+[node name="Panel2" type="Panel" parent="opvbox" unique_id=1273585659]
+custom_minimum_size = Vector2(605, 33)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_nv7aw")
+
+[node name="dbtn" type="Button" parent="opvbox/Panel2" unique_id=499975269]
+custom_minimum_size = Vector2(605, 33)
+layout_mode = 0
+offset_right = 605.0
+offset_bottom = 33.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_top = NodePath("../back")
+focus_neighbor_top = NodePath("../../Panel/back")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
+theme_override_styles/hover = ExtResource("4_3i6pc")
+theme_override_styles/focus = ExtResource("4_3i6pc")
 text = "Disclaimer"
+flat = true
 
 [node name="blnkspc" type="Label" parent="opvbox" unique_id=362043638]
+custom_minimum_size = Vector2(605, 33)
 layout_mode = 2
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 20
@@ -176,5 +200,5 @@ stream = ExtResource("1_teyol")
 [node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=528078161]
 stream = ExtResource("2_7n3j4")
 
-[connection signal="pressed" from="opvbox/back" to="." method="_on_back_pressed"]
-[connection signal="pressed" from="opvbox/dbtn" to="." method="_on_dbtn_pressed"]
+[connection signal="pressed" from="opvbox/Panel/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="opvbox/Panel2/dbtn" to="." method="_on_dbtn_pressed"]

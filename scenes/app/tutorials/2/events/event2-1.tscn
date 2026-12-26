@@ -1,8 +1,19 @@
 [gd_scene format=3 uid="uid://by2cnrhh55ghp"]
 
 [ext_resource type="StyleBox" uid="uid://cpwrhl42uw007" path="res://shaders/windowstyle2.tres" id="1_s3i07"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="2_rklxi"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="3_ekjfb"]
 
-[node name="scrolls" type="ScrollContainer" unique_id=2033821665]
+[node name="event2-1" type="Control" unique_id=1254848756]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="scrolls" type="ScrollContainer" parent="." unique_id=2033821665]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 30.0
 offset_right = 620.0
@@ -12,23 +23,23 @@ offset_transform_enabled = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 
-[node name="clips" type="HBoxContainer" parent="." unique_id=9255534]
+[node name="clips" type="HBoxContainer" parent="scrolls" unique_id=9255534]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 40
 
-[node name="mainmargs1" type="MarginContainer" parent="clips" unique_id=811018078]
+[node name="mainmargs1" type="MarginContainer" parent="scrolls/clips" unique_id=811018078]
 custom_minimum_size = Vector2(600, 300)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="panel1" type="Panel" parent="clips/mainmargs1" unique_id=1352511184]
+[node name="panel1" type="Panel" parent="scrolls/clips/mainmargs1" unique_id=1352511184]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = ExtResource("1_s3i07")
 
-[node name="panelmargs" type="MarginContainer" parent="clips/mainmargs1/panel1" unique_id=438947209]
+[node name="panelmargs" type="MarginContainer" parent="scrolls/clips/mainmargs1/panel1" unique_id=438947209]
 layout_mode = 0
 offset_right = 600.0
 offset_bottom = 300.0
@@ -37,10 +48,10 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="vbox" type="VBoxContainer" parent="clips/mainmargs1/panel1/panelmargs" unique_id=38313169]
+[node name="vbox" type="VBoxContainer" parent="scrolls/clips/mainmargs1/panel1/panelmargs" unique_id=38313169]
 layout_mode = 2
 
-[node name="text" type="RichTextLabel" parent="clips/mainmargs1/panel1/panelmargs/vbox" unique_id=273011727]
+[node name="text" type="RichTextLabel" parent="scrolls/clips/mainmargs1/panel1/panelmargs/vbox" unique_id=273011727]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/outline_size = 8
@@ -50,8 +61,14 @@ back/forward
 z/b/x/escape: close
 x/a/circle: accept, play pause"
 
-[node name="prompt" type="Label" parent="clips/mainmargs1/panel1/panelmargs/vbox" unique_id=515893457]
+[node name="prompt" type="Label" parent="scrolls/clips/mainmargs1/panel1/panelmargs/vbox" unique_id=515893457]
 layout_mode = 2
 theme_override_constants/outline_size = 8
 text = "Press or Click to Close"
 horizontal_alignment = 1
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=934205530]
+stream = ExtResource("2_rklxi")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=1588917705]
+stream = ExtResource("3_ekjfb")

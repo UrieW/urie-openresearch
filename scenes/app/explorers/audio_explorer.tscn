@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c2ylmyc8k1fu3" path="res://scripts/app/explorers/audio_explorer.gd" id="1_28xxt"]
 [ext_resource type="Texture2D" uid="uid://bwa3msuvn7svo" path="res://assets/gfx/gui/icons/Play Button.png" id="3_7gg5r"]
 [ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="3_28xxt"]
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="3_utbdd"]
 [ext_resource type="StyleBox" uid="uid://cvrfqbdsejgwl" path="res://shaders/media_player.tres" id="4_0jdy3"]
 [ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="6_eyfy2"]
 [ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="7_utbdd"]
@@ -37,53 +38,85 @@ offset_left = -0.24000168
 offset_top = 0.07999992
 offset_right = 0.07998657
 
-[node name="dbtn" type="Button" parent="fcpanel/filctrls" unique_id=349296210]
-texture_filter = 1
+[node name="Panel" type="Panel" parent="fcpanel/filctrls" unique_id=758049871]
+custom_minimum_size = Vector2(30, 28)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_utbdd")
+
+[node name="dbtn" type="Button" parent="fcpanel/filctrls/Panel" unique_id=349296210]
+texture_filter = 1
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 28.0
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../tbtn")
-focus_neighbor_bottom = NodePath("../../../explorer/playpause")
+focus_neighbor_right = NodePath("../../Panel2/tbtn")
+focus_neighbor_bottom = NodePath("../../../../explorer/playpause")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_28xxt")
 theme_override_styles/focus = ExtResource("3_28xxt")
 text = "  !  "
+flat = true
 
-[node name="tbtn" type="Button" parent="fcpanel/filctrls" unique_id=223408530]
-texture_filter = 1
+[node name="Panel2" type="Panel" parent="fcpanel/filctrls" unique_id=1536877722]
+custom_minimum_size = Vector2(33, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../dbtn")
+theme_override_styles/panel = ExtResource("3_utbdd")
+
+[node name="tbtn" type="Button" parent="fcpanel/filctrls/Panel2" unique_id=223408530]
+texture_filter = 1
+layout_mode = 0
+offset_right = 33.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel/dbtn")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../closebtn")
-focus_neighbor_bottom = NodePath("../../../explorer/playpause")
+focus_neighbor_right = NodePath("../../Panel3/closebtn")
+focus_neighbor_bottom = NodePath("../../../../explorer/playpause")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_28xxt")
 theme_override_styles/focus = ExtResource("3_28xxt")
 text = "  T  "
+flat = true
 
-[node name="closebtn" type="Button" parent="fcpanel/filctrls" unique_id=64836342]
-texture_filter = 1
+[node name="Panel3" type="Panel" parent="fcpanel/filctrls" unique_id=64668772]
+custom_minimum_size = Vector2(41, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../tbtn")
+theme_override_styles/panel = ExtResource("3_utbdd")
+
+[node name="closebtn" type="Button" parent="fcpanel/filctrls/Panel3" unique_id=64836342]
+texture_filter = 1
+layout_mode = 0
+offset_right = 41.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel2/tbtn")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../vbtn")
-focus_neighbor_bottom = NodePath("../../../explorer/playpause")
+focus_neighbor_right = NodePath("../../Panel4/vbtn")
+focus_neighbor_bottom = NodePath("../../../../explorer/playpause")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_28xxt")
 theme_override_styles/focus = ExtResource("3_28xxt")
 text = "Close"
+flat = true
 
-[node name="vbtn" type="Button" parent="fcpanel/filctrls" unique_id=478778081]
-texture_filter = 1
+[node name="Panel4" type="Panel" parent="fcpanel/filctrls" unique_id=326644861]
+custom_minimum_size = Vector2(36, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../closebtn")
+theme_override_styles/panel = ExtResource("3_utbdd")
+
+[node name="vbtn" type="Button" parent="fcpanel/filctrls/Panel4" unique_id=478778081]
+texture_filter = 1
+layout_mode = 0
+offset_right = 36.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel3/closebtn")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../../../explorer/playpause")
+focus_neighbor_bottom = NodePath("../../../../explorer/playpause")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_28xxt")
 theme_override_styles/focus = ExtResource("3_28xxt")
 text = "  V  "
+flat = true
 
 [node name="title" type="Panel" parent="." unique_id=795521659]
 layout_mode = 1
@@ -133,7 +166,7 @@ offset_left = -0.040008545
 offset_top = 0.111003876
 offset_right = 0.040008545
 offset_bottom = -0.06198883
-focus_neighbor_top = NodePath("../../fcpanel/filctrls/dbtn")
+focus_neighbor_top = NodePath("../../fcpanel/filctrls/Panel/dbtn")
 focus_neighbor_bottom = NodePath("../../streambarbox/tracktimeslider/tracker")
 theme_override_styles/hover = ExtResource("3_28xxt")
 theme_override_styles/focus = ExtResource("3_28xxt")

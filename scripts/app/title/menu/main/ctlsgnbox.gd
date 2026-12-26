@@ -8,9 +8,6 @@ signal d_arrow_enabled
 @onready var u_arrow: Label = $uparrow
 @onready var d_arrow: Label = $dwnarrow
 
-@onready var navsnd: AudioStreamPlayer2D = $navsnd
-
-
 func _ready() -> void:
 	u_arrow_disabled.connect(gray_out.bind(u_arrow))
 	d_arrow_disabled.connect(gray_out.bind(d_arrow))
@@ -20,7 +17,6 @@ func _ready() -> void:
 	
 func light_up(target:Label)->void:
 	target.modulate = Color.YELLOW
-	navsnd.play(0.0)
 	get_tree().create_timer(0.05).timeout.connect(normalize.bind(target))
 	
 func gray_out(target:Label)->void:

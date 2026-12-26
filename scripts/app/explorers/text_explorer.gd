@@ -26,8 +26,8 @@ func _ready() -> void:
 	$subinfo/textrows.show_report_info(c_report)
 	var buttons: Array[Button] = []
 	for i in pg_ctrls.get_children():
-		if i is Button:
-			buttons.append(i)
+		if i.get_child(0) is Button:
+			buttons.append(i.get_child(0))
 			
 	for i in buttons:
 		i.pressed.connect($cfmsnd.play)

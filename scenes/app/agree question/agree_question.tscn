@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://c1gpg60hi83ig"]
+
+[ext_resource type="StyleBox" uid="uid://dov5ojj1ufpxr" path="res://shaders/windowstyle1.tres" id="1_43dhm"]
+[ext_resource type="StyleBox" uid="uid://doemc87hij5dg" path="res://shaders/yes_btn.tres" id="2_eimw1"]
+[ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="3_jq8hc"]
+[ext_resource type="StyleBox" uid="uid://dqwray4xflvdi" path="res://shaders/no_btn.tres" id="4_5nsyg"]
+
+[node name="agreequestion" type="Control" unique_id=1919083421]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="cfmmargs" type="MarginContainer" parent="." unique_id=1633696095]
+custom_minimum_size = Vector2(332, 226)
+layout_mode = 0
+offset_left = 144.0
+offset_top = 83.0
+offset_right = 476.0
+offset_bottom = 309.0
+
+[node name="pwin" type="Panel" parent="cfmmargs" unique_id=979064175]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_43dhm")
+
+[node name="pwinmargs" type="MarginContainer" parent="cfmmargs/pwin" unique_id=1258183612]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="vbox" type="VBoxContainer" parent="cfmmargs/pwin/pwinmargs" unique_id=1319881799]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="info" type="Label" parent="cfmmargs/pwin/pwinmargs/vbox" unique_id=1465275768]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Do you agree?"
+horizontal_alignment = 1
+
+[node name="btnmargs" type="MarginContainer" parent="cfmmargs/pwin/pwinmargs/vbox" unique_id=1284561207]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 10
+
+[node name="votes" type="HBoxContainer" parent="cfmmargs/pwin/pwinmargs/vbox/btnmargs" unique_id=524735644]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 43
+
+[node name="Panel" type="Panel" parent="cfmmargs/pwin/pwinmargs/vbox/btnmargs/votes" unique_id=1434150301]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("2_eimw1")
+
+[node name="Yes" type="Button" parent="cfmmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel" unique_id=1762778866]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../../Panel2/No")
+focus_neighbor_bottom = NodePath(".")
+theme_override_constants/outline_size = 8
+theme_override_styles/hover = ExtResource("3_jq8hc")
+theme_override_styles/focus = ExtResource("3_jq8hc")
+text = "Yes"
+flat = true
+
+[node name="Panel2" type="Panel" parent="cfmmargs/pwin/pwinmargs/vbox/btnmargs/votes" unique_id=380862944]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("4_5nsyg")
+
+[node name="No" type="Button" parent="cfmmargs/pwin/pwinmargs/vbox/btnmargs/votes/Panel2" unique_id=1776757162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../../Panel/Yes")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+theme_override_constants/outline_size = 8
+theme_override_styles/hover = ExtResource("3_jq8hc")
+theme_override_styles/focus = ExtResource("3_jq8hc")
+text = "No"
+flat = true
+
+[node name="cinfo1" type="Label" parent="cfmmargs/pwin/pwinmargs/vbox" unique_id=2075681172]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Move to or pick button from screen"
+horizontal_alignment = 1
+
+[node name="cinfo2" type="Label" parent="cfmmargs/pwin/pwinmargs/vbox" unique_id=1577211614]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+text = "Will prove action."
+horizontal_alignment = 1

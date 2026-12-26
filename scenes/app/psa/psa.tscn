@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bpmb1l6b65hhy"]
+
+[node name="Psa" type="Control" unique_id=1093518541]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1133735579]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=847715472]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 142.0
+offset_right = 457.0
+offset_bottom = 178.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "Ask your higher ops, kid."
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=392552391]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 226.0
+offset_right = 503.0
+offset_bottom = 262.0
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "And don't ask me about it, either."
+horizontal_alignment = 1

@@ -24,9 +24,5 @@ offset_bottom = 53.0
 theme_override_constants/outline_size = 8
 text = "Pick a tutorial for the audio explorer."
 
-[node name="scrolls" parent="." unique_id=189245560 instance=ExtResource("2_wyi0x")]
-layout_mode = 0
-offset_left = 177.0
-offset_top = 64.0
-offset_right = 452.0
-offset_bottom = 339.0
+[node name="appmenu2" parent="." unique_id=387887108 instance=ExtResource("2_wyi0x")]
+layout_mode = 1

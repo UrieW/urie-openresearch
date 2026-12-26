@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ct2p3d4cju70b" path="res://scripts/app/explorers/text_explorer.gd" id="1_qv0mg"]
 [ext_resource type="StyleBox" uid="uid://dov5ojj1ufpxr" path="res://shaders/windowstyle1.tres" id="1_u1tf7"]
 [ext_resource type="PackedScene" uid="uid://46wjay2vvumn" path="res://scenes/ui/windows/txt_subinfo.tscn" id="3_7gvft"]
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="3_f5p8k"]
 [ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="3_u3kux"]
 [ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="5_0730g"]
 [ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="6_f5p8k"]
@@ -64,69 +65,116 @@ offset_top = -0.019001007
 offset_right = -0.16003418
 offset_bottom = -0.018001556
 
-[node name="dbtn" type="Button" parent="controls/pgctrls" unique_id=445624438]
+[node name="Panel" type="Panel" parent="controls/pgctrls" unique_id=1460424325]
+custom_minimum_size = Vector2(30, 28)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_f5p8k")
+
+[node name="dbtn" type="Button" parent="controls/pgctrls/Panel" unique_id=445624438]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 28.0
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../tbtn")
+focus_neighbor_right = NodePath("../../Panel2/tbtn")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
 text = "  !  "
+flat = true
 
-[node name="tbtn" type="Button" parent="controls/pgctrls" unique_id=132204534]
+[node name="Panel2" type="Panel" parent="controls/pgctrls" unique_id=2138296536]
+custom_minimum_size = Vector2(33, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../dbtn")
+theme_override_styles/panel = ExtResource("3_f5p8k")
+
+[node name="tbtn" type="Button" parent="controls/pgctrls/Panel2" unique_id=132204534]
+layout_mode = 0
+offset_right = 33.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel/dbtn")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../back")
+focus_neighbor_right = NodePath("../../Panel3/back")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
 text = "  T  "
+flat = true
 
-[node name="back" type="Button" parent="controls/pgctrls" unique_id=1005093998]
+[node name="Panel3" type="Panel" parent="controls/pgctrls" unique_id=1995296888]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../tbtn")
+theme_override_styles/panel = ExtResource("3_f5p8k")
+
+[node name="back" type="Button" parent="controls/pgctrls/Panel3" unique_id=1005093998]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel2/tbtn")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../next")
+focus_neighbor_right = NodePath("../../Panel4/next")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
-text = "<    "
+text = "<"
+flat = true
 
 [node name="page" type="Label" parent="controls/pgctrls" unique_id=638330188]
 layout_mode = 2
 theme_override_constants/outline_size = 8
 text = "0"
 
-[node name="next" type="Button" parent="controls/pgctrls" unique_id=1118221396]
+[node name="Panel4" type="Panel" parent="controls/pgctrls" unique_id=1310495047]
+custom_minimum_size = Vector2(32, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../back")
+theme_override_styles/panel = ExtResource("3_f5p8k")
+
+[node name="next" type="Button" parent="controls/pgctrls/Panel4" unique_id=1118221396]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel3/back")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../votebtn")
+focus_neighbor_right = NodePath("../../Panel5/votebtn")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
-text = "    >"
+text = ">"
+flat = true
 
-[node name="votebtn" type="Button" parent="controls/pgctrls" unique_id=341749545]
+[node name="Panel5" type="Panel" parent="controls/pgctrls" unique_id=1371569202]
+custom_minimum_size = Vector2(36, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../next")
+theme_override_styles/panel = ExtResource("3_f5p8k")
+
+[node name="votebtn" type="Button" parent="controls/pgctrls/Panel5" unique_id=341749545]
+layout_mode = 0
+offset_right = 36.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel4/next")
 focus_neighbor_top = NodePath(".")
-focus_neighbor_right = NodePath("../close")
+focus_neighbor_right = NodePath("../../Panel6/close")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
-text = "  V  "
+text = "V"
+flat = true
 
-[node name="close" type="Button" parent="controls/pgctrls" unique_id=354401088]
+[node name="Panel6" type="Panel" parent="controls/pgctrls" unique_id=1063584321]
+custom_minimum_size = Vector2(41, 28)
 layout_mode = 2
-focus_neighbor_left = NodePath("../votebtn")
+theme_override_styles/panel = ExtResource("3_f5p8k")
+
+[node name="close" type="Button" parent="controls/pgctrls/Panel6" unique_id=354401088]
+layout_mode = 0
+offset_right = 41.0
+offset_bottom = 28.0
+focus_neighbor_left = NodePath("../../Panel5/votebtn")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
@@ -134,6 +182,7 @@ theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_u3kux")
 theme_override_styles/focus = ExtResource("3_u3kux")
 text = "Close"
+flat = true
 
 [node name="subinfo" type="Panel" parent="." unique_id=1364928745]
 layout_mode = 1

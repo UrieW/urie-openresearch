@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cpggbksg45r1v"]
+
+[ext_resource type="Script" uid="uid://rhofba4ua4vm" path="res://scripts/app/age guard/age_guard.gd" id="1_ucjjs"]
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="1_vfs50"]
+[ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="2_pqt7a"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="3_74mra"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="4_ucjjs"]
+
+[node name="AgeGuard" type="Control" unique_id=1861849799]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ucjjs")
+
+[node name="Panel" type="Panel" parent="." unique_id=1070652972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="qbox" type="VBoxContainer" parent="." unique_id=239791745]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 70.0
+offset_right = 399.0
+offset_bottom = 197.0
+theme_override_constants/separation = 30
+
+[node name="guardprompt" type="Label" parent="qbox" unique_id=1843609796]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "Enter your age."
+
+[node name="ageinput" type="LineEdit" parent="qbox" unique_id=1380116327]
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath("../Panel/okay")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+
+[node name="Panel" type="Panel" parent="qbox" unique_id=1779385490]
+custom_minimum_size = Vector2(175, 41)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("1_vfs50")
+
+[node name="okay" type="Button" parent="qbox/Panel" unique_id=2115400420]
+custom_minimum_size = Vector2(175, 41)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -1.7320001
+anchor_right = 1.0
+anchor_bottom = -0.73200005
+offset_top = 71.012
+offset_bottom = 71.012
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath("../../ageinput")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 26
+theme_override_styles/hover = ExtResource("2_pqt7a")
+theme_override_styles/focus = ExtResource("2_pqt7a")
+text = "Okay"
+flat = true
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=1389479056]
+stream = ExtResource("3_74mra")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=1848632120]
+stream = ExtResource("4_ucjjs")
+
+[connection signal="text_submitted" from="qbox/ageinput" to="." method="_on_ageinput_text_submitted"]
+[connection signal="pressed" from="qbox/Panel/okay" to="." method="_on_okay_pressed"]

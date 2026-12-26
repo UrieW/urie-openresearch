@@ -30,15 +30,15 @@ var total_pages: int = 1
 func _ready()->void:
 	var buttons: Array[Button] = []
 	for i in navbox.get_children():
-		if i is Button:
-			buttons.append(i)
+		if i.get_child(0) is Button:
+			buttons.append(i.get_child(0))
 			
 	for i in buttons:
 		i.pressed.connect($cfmsnd.play)
 		i.focus_entered.connect($navsnd.play)
 			
 	set_items_by_path.call_deferred(Globals.current_dir)
-#	ae_btn.pressed.connect(show_ae_menu)
+	ae_btn.pressed.connect(show_ae_menu)
 	d_btn.pressed.connect(show_disclaimer)
 	t_btn.pressed.connect(show_tutorial)
 	fe_btn.pressed.connect(exit_folder)
@@ -208,7 +208,8 @@ func prev_page() -> void:
 	if current_page > 0:
 		show_page(current_page - 1)
 
-#func show_ae_menu()->void:
+func show_ae_menu()->void:
+	pass
 #	var AEMENUPRELOAD: PackedScene = preload()
 #	var ae_menu: Control = AEMENUPRELOAD.instantiate()
 #	get_tree().current_scene.add_child(ae_menu)

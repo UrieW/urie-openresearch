@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://det80om7ugits" path="res://scripts/app/explorers/file_explorer.gd" id="1_fj7rl"]
 [ext_resource type="StyleBox" uid="uid://dov5ojj1ufpxr" path="res://shaders/windowstyle1.tres" id="1_i8734"]
 [ext_resource type="StyleBox" uid="uid://cpwrhl42uw007" path="res://shaders/windowstyle2.tres" id="1_lx5on"]
+[ext_resource type="StyleBox" uid="uid://r3c02sm7cdey" path="res://shaders/app_event.tres" id="3_80cw8"]
 [ext_resource type="StyleBox" uid="uid://bqilpxgdm5krp" path="res://shaders/btn_hover.tres" id="3_kdvl2"]
 [ext_resource type="PackedScene" uid="uid://brknac0hhad0t" path="res://scenes/ui/windows/txt_subinfo2.tscn" id="4_uji8x"]
 [ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="6_mcjv7"]
@@ -65,55 +66,95 @@ offset_top = 0.1599884
 offset_right = -3.0517578e-05
 offset_bottom = 0.10998535
 
-[node name="ae" type="Button" parent="explorer/navibox" unique_id=416684103]
+[node name="Panel" type="Panel" parent="explorer/navibox" unique_id=1376312909]
+custom_minimum_size = Vector2(42, 41)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("3_80cw8")
+
+[node name="ae" type="Button" parent="explorer/navibox/Panel" unique_id=416684103]
+layout_mode = 0
+offset_right = 42.0
+offset_bottom = 41.0
 focus_neighbor_left = NodePath(".")
-focus_neighbor_right = NodePath("../dbtn")
+focus_neighbor_right = NodePath("../../Panel2/dbtn")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
 text = "  AE  "
+flat = true
 
-[node name="dbtn" type="Button" parent="explorer/navibox" unique_id=339088488]
+[node name="Panel2" type="Panel" parent="explorer/navibox" unique_id=182628105]
+custom_minimum_size = Vector2(39, 41)
 layout_mode = 2
-focus_neighbor_left = NodePath("../ae")
-focus_neighbor_right = NodePath("../tbtn")
+theme_override_styles/panel = ExtResource("3_80cw8")
+
+[node name="dbtn" type="Button" parent="explorer/navibox/Panel2" unique_id=339088488]
+layout_mode = 0
+offset_right = 39.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../../Panel/ae")
+focus_neighbor_right = NodePath("../../Panel3/tbtn")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
 text = "   !   "
+flat = true
 
-[node name="tbtn" type="Button" parent="explorer/navibox" unique_id=1513931290]
+[node name="Panel3" type="Panel" parent="explorer/navibox" unique_id=832838577]
+custom_minimum_size = Vector2(33, 41)
 layout_mode = 2
-focus_neighbor_left = NodePath("../dbtn")
-focus_neighbor_right = NodePath("../fexit")
+theme_override_styles/panel = ExtResource("3_80cw8")
+
+[node name="tbtn" type="Button" parent="explorer/navibox/Panel3" unique_id=1513931290]
+layout_mode = 0
+offset_right = 33.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../../Panel2/dbtn")
+focus_neighbor_right = NodePath("../../Panel4/fexit")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
 text = "  T  "
+flat = true
 
-[node name="fexit" type="Button" parent="explorer/navibox" unique_id=1415423483]
+[node name="Panel4" type="Panel" parent="explorer/navibox" unique_id=1407006726]
+custom_minimum_size = Vector2(75, 41)
 layout_mode = 2
-focus_neighbor_left = NodePath("../tbtn")
-focus_neighbor_right = NodePath("../back")
+theme_override_styles/panel = ExtResource("3_80cw8")
+
+[node name="fexit" type="Button" parent="explorer/navibox/Panel4" unique_id=1415423483]
+layout_mode = 0
+offset_right = 75.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../../Panel3/tbtn")
+focus_neighbor_right = NodePath("../../Panel5/back")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
 text = "Exit Folder"
+flat = true
 
-[node name="back" type="Button" parent="explorer/navibox" unique_id=606369269]
+[node name="Panel5" type="Panel" parent="explorer/navibox" unique_id=67333048]
+custom_minimum_size = Vector2(37, 41)
 layout_mode = 2
-focus_neighbor_left = NodePath("../fexit")
-focus_neighbor_right = NodePath("../next")
+theme_override_styles/panel = ExtResource("3_80cw8")
+
+[node name="back" type="Button" parent="explorer/navibox/Panel5" unique_id=606369269]
+layout_mode = 0
+offset_right = 37.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../../Panel4/fexit")
+focus_neighbor_right = NodePath("../../Panel6/next")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
-text = "<     "
+text = "<"
+flat = true
 
 [node name="pagelabel" type="Label" parent="explorer/navibox" unique_id=276789680]
 texture_filter = 1
@@ -121,25 +162,41 @@ layout_mode = 2
 theme_override_constants/outline_size = 8
 text = "0"
 
-[node name="next" type="Button" parent="explorer/navibox" unique_id=392186204]
+[node name="Panel6" type="Panel" parent="explorer/navibox" unique_id=1689164851]
+custom_minimum_size = Vector2(41, 41)
 layout_mode = 2
-focus_neighbor_left = NodePath("../back")
-focus_neighbor_right = NodePath("../eabtn")
+theme_override_styles/panel = ExtResource("3_80cw8")
+
+[node name="next" type="Button" parent="explorer/navibox/Panel6" unique_id=392186204]
+layout_mode = 0
+offset_right = 41.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../../Panel5/back")
+focus_neighbor_right = NodePath("../../Panel7/eabtn")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
-text = "     > "
+text = " > "
+flat = true
 
-[node name="eabtn" type="Button" parent="explorer/navibox" unique_id=1802858712]
+[node name="Panel7" type="Panel" parent="explorer/navibox" unique_id=1054910997]
+custom_minimum_size = Vector2(61, 41)
 layout_mode = 2
-focus_neighbor_left = NodePath("../next")
+theme_override_styles/panel = ExtResource("3_80cw8")
+
+[node name="eabtn" type="Button" parent="explorer/navibox/Panel7" unique_id=1802858712]
+layout_mode = 0
+offset_right = 61.0
+offset_bottom = 41.0
+focus_neighbor_left = NodePath("../../Panel6/next")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 theme_override_constants/outline_size = 8
 theme_override_styles/hover = ExtResource("3_kdvl2")
 theme_override_styles/focus = ExtResource("3_kdvl2")
 text = "Exit App"
+flat = true
 
 [node name="iteminfo" type="Panel" parent="." unique_id=2145113379]
 layout_mode = 1

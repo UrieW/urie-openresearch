@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dhvpdrffajm0"]
 
-[ext_resource type="PackedScene" uid="uid://cqv5p3tyhix8w" path="res://scenes/app/tutorials/1/app menu/app_menu1.tscn" id="1_7fnt4"]
+[ext_resource type="PackedScene" uid="uid://de3hy0s556t0o" path="res://scenes/app/tutorials/1/app menu/app_menu1.tscn" id="1_7fnt4"]
 [ext_resource type="Script" uid="uid://bd3lnfy1u7map" path="res://scripts/app/tutorials/1/scene/tutorial1.gd" id="1_yjmhh"]
 
-[node name="tutorial" type="Control" unique_id=723586073]
+[node name="tutorial1" type="Control" unique_id=723586073]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 640.0
@@ -24,9 +24,5 @@ offset_bottom = 53.0
 theme_override_constants/outline_size = 8
 text = "Pick a tutorial for the file explorer."
 
-[node name="scrolls" parent="." unique_id=189245560 instance=ExtResource("1_7fnt4")]
-layout_mode = 0
-offset_left = 171.0
-offset_top = 78.0
-offset_right = 446.0
-offset_bottom = 353.0
+[node name="appmenu1" parent="." unique_id=387887108 instance=ExtResource("1_7fnt4")]
+layout_mode = 1

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://1uxsq7hi2xx7" path="res://scripts/app/disclaimer/disclaimer.gd" id="1_i3cxg"]
 [ext_resource type="PackedScene" uid="uid://co2meatlrxg0l" path="res://scenes/app/disclaimer/scrolls.tscn" id="2_i3cxg"]
 [ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="3_k3dmk"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="4_unaca"]
 
 [node name="disclaimer" type="Control" unique_id=1554517983]
 layout_mode = 3
@@ -23,3 +24,6 @@ layout_mode = 1
 
 [node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=1909873271]
 stream = ExtResource("3_k3dmk")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=313684254]
+stream = ExtResource("4_unaca")

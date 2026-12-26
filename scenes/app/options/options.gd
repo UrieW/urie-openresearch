@@ -6,8 +6,8 @@ extends Control
 @onready var vol_slider2: HSlider = $opvbox/hbox2/sfxvtracker/sfxv
 @onready var vol_slide_int2: Label = $opvbox/hbox2/sfxvtracker/intlabel
 
-@onready var back_btn: Button = $opvbox/back
-@onready var disc_btn: Button = $opvbox/dbtn
+@onready var back_btn: Button = $opvbox/Panel/back
+@onready var disc_btn: Button = $opvbox/Panel2/dbtn
 
 var bgm_volume: int = 10
 var sfx_volume: int = 8

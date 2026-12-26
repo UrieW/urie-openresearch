@@ -26,8 +26,8 @@ signal file_closed
 func _ready() -> void:
 	var buttons: Array[Button] = []
 	for i in f_ctrls.get_children():
-		if i is Button:
-			buttons.append(i)
+		if i.get_child(0) is Button:
+			buttons.append(i.get_child(0))
 			
 	for i in buttons:
 		i.pressed.connect($cfmsnd.play)

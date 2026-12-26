@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://crnruq2s1adiy" path="res://scripts/app/vpanel/vpanel.gd" id="1_8ggrm"]
 [ext_resource type="PackedScene" uid="uid://bgef3obg5nocm" path="res://scenes/app/vpanel/vpanelchoice.tscn" id="1_fkfa1"]
 [ext_resource type="PackedScene" uid="uid://c1oq0s6je4rkw" path="res://scenes/app/confirm/confirm.tscn" id="2_8ggrm"]
+[ext_resource type="AudioStream" uid="uid://d3xrog7ap7sfq" path="res://assets/snd/sfx/Blip.wav" id="4_ge7v3"]
+[ext_resource type="AudioStream" uid="uid://cbd3q8nf1rug6" path="res://assets/snd/sfx/Select.wav" id="5_3wklh"]
 
 [node name="vpanel" type="Control" unique_id=2121385418]
 layout_mode = 3
@@ -19,17 +21,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="pmargs" parent="." unique_id=1261081003 instance=ExtResource("1_fkfa1")]
-layout_mode = 0
-offset_left = 143.0
-offset_top = 62.0
-offset_right = 475.0
-offset_bottom = 288.0
+[node name="vpanelchoice" parent="." unique_id=56900583 instance=ExtResource("1_fkfa1")]
+layout_mode = 1
 
-[node name="pmargs2" parent="." unique_id=1633696095 instance=ExtResource("2_8ggrm")]
+[node name="confirm" parent="." unique_id=1919083421 instance=ExtResource("2_8ggrm")]
 visible = false
-layout_mode = 0
-offset_left = 143.0
-offset_top = 62.0
-offset_right = 475.0
-offset_bottom = 288.0
+layout_mode = 1
+
+[node name="cfmsnd" type="AudioStreamPlayer2D" parent="." unique_id=1730602991]
+stream = ExtResource("4_ge7v3")
+
+[node name="navsnd" type="AudioStreamPlayer2D" parent="." unique_id=289758138]
+stream = ExtResource("5_3wklh")

@@ -36,6 +36,8 @@ func _ready() -> void:
 	for i in menu_child_count:
 		var btn: Button = v_btnbox.get_child(i).get_child(0)
 		btn.focus_entered.connect(_on_button_focused.bind(i))
+		btn.focus_entered.connect($navsnd.play)
+		btn.pressed.connect($cfmsnd.play)
 	
 	Musicmanager.play_bgm(title_stream)
 
@@ -73,7 +75,6 @@ func _input(event: InputEvent) -> void:
 			if i.get_child(0) is Button and i.get_child(0).has_focus():
 				btn_pressed = true
 				i.get_child(0).pressed.emit()
-				$mainmenu/mscroll/mainmainmenu/cfmsnd.play()
 				get_viewport().set_input_as_handled()
 
 func open_menu() -> void:
@@ -121,5 +122,4 @@ func hide_prompt()->void:
 	start_prompt.show()
 	start_prompt.modulate.a = 1.0
 	blink_fast(start_prompt)
-	$mainmenu/mscroll/mainmainmenu/cfmsnd.play()
 	get_tree().create_timer(0.6).timeout.connect(open_menu)
