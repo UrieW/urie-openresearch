@@ -1,5 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
+/reports/
+/assets/snd/
+/votemanager.gd.uid
+/votemanager.gd
+/valid_reports.txt
 
 # Godot-specific ignores
 .import/

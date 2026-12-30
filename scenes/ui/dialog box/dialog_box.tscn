@@ -26,7 +26,7 @@ offset_bottom = 349.0
 theme_override_styles/panel = ExtResource("1_pf0x2")
 
 [node name="body" type="RichTextLabel" parent="Panel" unique_id=588017006]
-custom_minimum_size = Vector2(560, 55)
+custom_minimum_size = Vector2(560, 60)
 layout_mode = 0
 offset_left = 20.0
 offset_top = 25.0
@@ -35,7 +35,16 @@ offset_bottom = 80.0
 theme_override_constants/outline_size = 8
 text = "body"
 scroll_active = false
-scroll_following = true
+
+[node name="nextarrow" type="Label" parent="Panel" unique_id=1136557353]
+layout_mode = 0
+offset_left = 565.0
+offset_top = 68.0
+offset_right = 580.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(1, 1, 0.21176471, 1)
+theme_override_constants/outline_size = 8
+text = "v"
 
 [node name="lettertimer" type="Timer" parent="." unique_id=859184738]
 
